@@ -37,9 +37,9 @@
   function getPreferredTrack() {
     const queryTrack = new URLSearchParams(window.location.search).get('track');
     const savedTrack = localStorage.getItem('portfolio-track');
-    const track = ['graphics', 'software', 'product'].includes(queryTrack)
+    const track = ['graphics', 'shaderart', 'software', 'product'].includes(queryTrack)
       ? queryTrack
-      : (['graphics', 'software', 'product'].includes(savedTrack) ? savedTrack : 'graphics');
+      : (['graphics', 'shaderart', 'software', 'product'].includes(savedTrack) ? savedTrack : 'graphics');
     localStorage.setItem('portfolio-track', track);
     return track;
   }

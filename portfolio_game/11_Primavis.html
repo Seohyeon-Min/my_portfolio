@@ -32,7 +32,8 @@
   <h2>What I did</h2>
   <ul>
     <li>Set a watercolor / gouache / pastel art direction where winter visibly retreats in steps until spring arrives.</li>
-    <li>Measured a full-screen Anisotropic Kuwahara watercolor filter (about 14 ms at 1080p) against material-based watercolor plus a 3x3 bilateral blur (0.135 ms), and chose the material approach for the web build.</li>
+    <li>Built a full-screen Anisotropic Kuwahara watercolor filter that was beautiful as a still but dizzying in motion (the brush regions shimmer as the camera moves); it could not be stabilized within the two-week jam, so I kept the cleaner gouache-style material shading plus a 3x3 bilateral blur (0.135 ms vs about 14 ms for the filter at 1080p).</li>
+    <li>Specified and tuned an artist-facing watercolor material system (code implemented with AI assistance): an editor bake that paints by mass (ellipsoid normals, baked 3D blotch/backrun patterns), per-material toggles (character skin, birch bark, wind, leaf cards, camera fade, snow melt), 100+ scene-wide controls including a watercolor-to-gouache slider, and per-season look presets that spread with the ring.</li>
     <li>Season change shown as a ring wipe that repaints trees, flowers and grass outward from the child.</li>
     <li>Web-build stalls: renderers cut from 75,755 to 40,272; first-use shader compiles (up to about 690 ms in one frame) moved into the game's first frames by drawing all 141 materials once.</li>
   </ul>

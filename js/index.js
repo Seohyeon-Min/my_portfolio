@@ -48,6 +48,35 @@ const portfolioTracks = {
       { key: 'street', title: 'STREET TYPER', lead: 'VISUAL LEAD', meta: 'UI SHADERS · VFX · GAME FEEL', href: 'portfolio_game/06_StreetTyper.html', image: 'img/StreetTyper/title2.png' } // <- least-emphasized of these four: card 3, last
     ]
   },
+  // SHADER ARTIST track (?track=shaderart). Like every other track it shares the graphics track's
+  // ALL PROJECTS + experience sections unchanged; only the hero copy and PROOF REEL below differ.
+  shaderart: {
+    role: 'SHADER ARTIST',
+    title: 'Min Seohyeon — Shader Art Portfolio',
+    statement: {
+      en: 'I write shaders that give games their look.',
+      ko: '게임의 룩을 만드는 셰이더를 작성합니다.'
+    },
+    evidence: ['HLSL · GLSL', 'VFX', 'REAL-TIME'],
+    proofTitle: 'SURFACES, LIGHT, MOTION.',
+    proofSummary: {
+      en: 'Four projects where shaders carry the look: ocean, watercolor, fire and shadows, and stylized UI.',
+      ko: '바다, 수채화, 불과 그림자, 스타일라이즈드 UI까지 셰이더가 룩을 책임진 네 개의 프로젝트입니다.'
+    },
+    // PROOF REEL (shaderart track) — array order IS the emphasis order: card 0 = most emphasized.
+    // Tuned for rendering-TA roles (shaders/materials for environments, characters, VFX, UI + shader
+    // performance): Poseidon = environment/water shaders, Primavis = watercolor look dev + measured
+    // shader/rendering performance, Too Hot = character fire shader + shadow shader + VFX,
+    // Street Typer = UI shaders. Manzo (C++/OpenGL renderer) left out here — it reads as engine work.
+    proofProjects: [
+      { key: 'poseidon', title: 'POSEIDON SKATE', lead: 'OCEAN / WAVE SHADERS', meta: 'UNITY URP · HLSL · SHADER GRAPH · VFX', href: 'portfolio_game/08_PoseidonSkate.html', image: 'img/WaveSimulator/img1.png' }, // <- most-emphasized: card 0
+      { key: 'primavis', title: 'PRIMAVIS', lead: 'WATERCOLOR LOOK DEV', meta: 'UNITY · MATERIALS · SHADER PERFORMANCE', href: 'portfolio_game/11_Primavis.html', image: 'img/Primavis/cover.jpg' },
+      { key: 'toohot', title: 'TOO HOT!', lead: 'SHADERS / VFX', meta: 'UNITY · HLSL · SHADOW SHADER · FIRE VFX', href: 'portfolio_game/07_TooHot.html', image: 'img/portfolio_thumbnails/TooHot.png' },
+      { key: 'street', title: 'STREET TYPER', lead: 'UI SHADERS', meta: 'UI SHADERS · VFX · GAME FEEL', href: 'portfolio_game/06_StreetTyper.html', image: 'img/StreetTyper/title2.png' } // <- least-emphasized: card 3, last
+    ]
+  },
+  // SOFTWARE and PRODUCTION tracks are kept in the list but are no longer actively maintained:
+  // they only swap the hero copy + PROOF REEL; ALL PROJECTS / experience are the graphics ones.
   software: {
     role: 'GAMEPLAY PROGRAMMER',
     title: 'Min Seohyeon — Software Engineering Portfolio',
@@ -103,7 +132,8 @@ const PROOF_HERO_MEDIA = {
   newmanzo: { poster: 'img/portfolio_thumbnails/NewManzo.png' },
   doublehit: { poster: 'img/portfolio_thumbnails/DoubleHit.png' },
   dangling: { poster: 'img/portfolio_thumbnails/Dangling.jpg' },
-  plush: { poster: 'img/Plush/real1.jpg' }
+  plush: { poster: 'img/Plush/real1.jpg' },
+  primavis: { video: 'img/Primavis/walkthrough_bg.mp4', poster: 'img/Primavis/cover.jpg' }
 };
 
 // Chips that drop in above the backdrop on hover: short "what I actually did" contribution tags,
@@ -120,7 +150,8 @@ const PROOF_SKILLS = {
   doublehit: ['Rendering', 'Shaders', 'Sprite Rigging'],
   dangling: ['Illustration'],
   plush: ['Illustration', 'Production'],
-  toohot: ['Shaders', 'Gameplay']
+  toohot: ['Shaders', 'Gameplay'],
+  primavis: ['Art Direction', 'Watercolor Look Dev', 'Character Modeling', 'Shader Performance']
 };
 
 // One-line "what I actually did" summary shown alongside the falling skill chips (read via the
@@ -134,7 +165,8 @@ const PROOF_SUMMARY = {
   doublehit: { en: 'Rendering, shaders, and sprite-based rigging.', ko: '렌더링, 셰이더, 스프라이트 리깅.' },
   dangling: { en: 'Illustration work.', ko: '일러스트 작업.' },
   plush: { en: 'Illustration and production.', ko: '일러스트와 프로덕션.' },
-  toohot: { en: 'Shaders and gameplay.', ko: '셰이더와 게임플레이.' }
+  toohot: { en: 'Shaders and gameplay.', ko: '셰이더와 게임플레이.' },
+  primavis: { en: 'Watercolor art direction and look dev, character modeling, and the rendering/shader performance calls that kept it running in a browser.', ko: '수채화 아트 디렉션과 룩뎁, 캐릭터 모델링, 그리고 웹 빌드에서 돌아가게 만든 렌더링·셰이더 성능 판단.' }
 };
 
 // Whichever project was added to the site most recently gets a "NEW" badge — update BOTH of these
@@ -566,7 +598,9 @@ function playSceneVine(scene) {
   scene?.querySelector('[data-vine-variant]')?._playVine?.();
 }
 
-function refreshArchiveLayout(track) {
+// Track-independent: ALL PROJECTS is the same graphics-category layout on EVERY track
+// (graphics / shaderart / software / product). Only the PROOF REEL differs per track.
+function refreshArchiveLayout() {
   const archiveGrid = document.querySelector('.link-archive-grid');
   if (!archiveGrid) return;
   // Keep the original project nodes: filtering a category must never discard
@@ -574,45 +608,7 @@ function refreshArchiveLayout(track) {
   const existingCards = archiveGrid._projectCards || [...archiveGrid.querySelectorAll(':scope > a')];
   archiveGrid._projectCards = existingCards;
   archiveGrid.closest('.archive-panel')?.classList.remove('has-expanded-category');
-  if (track !== 'graphics') {
-    archiveGrid.querySelectorAll('.archive-category').forEach(section => section.remove());
-    archiveGrid.innerHTML = '';
-    const productionKeys = ['Dangling.html', 'PlushProduction.html'];
-    if (track === 'product') {
-      const groups = [
-        ['PRODUCTION', productionKeys, 'archive-category--production'],
-        ['LEADERSHIP', ['07_TooHot.html', '06_StreetTyper.html', '01_Manzo.html', '00_NewManzo.html'], 'archive-category--leadership'],
-        ['OTHER PROJECTS', [], 'archive-category--other']
-      ];
-      const assigned = new Set();
-      groups.forEach(([label, keys, extraClass]) => {
-        const cards = keys.length
-          ? existingCards.filter(card => keys.some(key => card.getAttribute('href')?.includes(key)))
-          : existingCards.filter(card => !assigned.has(card));
-        cards.forEach(card => assigned.add(card));
-        if (!cards.length) return;
-        const section = document.createElement('section');
-        section.className = `archive-category ${extraClass}`;
-        section.innerHTML = `<h3>${label}</h3><div class="archive-category__grid"></div>`;
-        cards.forEach(card => section.querySelector('.archive-category__grid').appendChild(card));
-        archiveGrid.appendChild(section);
-      });
-      return;
-    }
-    existingCards.filter(card => !productionKeys.some(key => card.getAttribute('href')?.includes(key))).forEach(card => archiveGrid.appendChild(card));
-    const productionCards = existingCards.filter(card => productionKeys.some(key => card.getAttribute('href')?.includes(key)));
-    if (productionCards.length) {
-      const section = document.createElement('section');
-      section.className = 'archive-category archive-category--production';
-      section.innerHTML = '<h3>PRODUCTION</h3><div class="archive-category__grid"></div>';
-      productionCards.forEach(card => section.querySelector('.archive-category__grid').appendChild(card));
-      archiveGrid.appendChild(section);
-    }
-    return;
-  }
-  // The graphics / technical-art track gets its own overview: category cards
-  // mirror the portfolio's disciplines while the other tracks retain their
-  // existing, project-first archive layout above.
+  // Category overview: cards mirror the portfolio's disciplines. Shared by all tracks.
   // No separate icon box — the category's own first letter is set oversized inline at the start of
   // its own title (see .archive-category__cap), so the "icon" is just typography, not a second mark.
   // ALL PROJECTS categories — array order = left-to-right / most-to-least emphasized, same rule as
@@ -693,7 +689,9 @@ function applyPortfolioTrack(requestedTrack, updateUrl = true) {
       const app = document.querySelector('.link-start-app');
     if (!app) return;
   app.dataset.track = track;
-  refreshArchiveLayout(track);
+  // Layout is always the graphics one (CSS keys on data-layout, not data-track) — see style.css.
+  app.dataset.layout = 'graphics';
+  refreshArchiveLayout();
   localStorage.setItem('portfolio-track', track);
   document.title = profile.title;
   document.querySelectorAll('[data-track-role]').forEach(element => { element.textContent = profile.role; });
@@ -886,7 +884,7 @@ function applyLanguage(language) {
       if (target.children.length) archiveGrid.appendChild(section);
     });
   }
-  refreshArchiveLayout(activeTrack);
+  refreshArchiveLayout();
   ensureLanguageToggle();
   initSceneVines();
   initProofReelHover();
@@ -1007,12 +1005,9 @@ function applyLanguage(language) {
       'portfolio_planning/Dangling.html': 'DANGLING*',
       'portfolio_planning/PlushProduction.html': 'PLUSH PRODUCTION'
     };
-    const archiveOrder = {
-      graphics: ['07_TooHot', '08_PoseidonSkate', '01_Manzo', '06_StreetTyper', '11_Primavis', '12_SushiDojo', '00_NewManzo', '04_BirdStrike', '03_DoubleHit', '05_ThinkThink', '02_EdgeDirve', 'PlushProduction', 'Dangling'],
-      software: ['06_StreetTyper', '07_TooHot', '08_PoseidonSkate', '01_Manzo', '04_BirdStrike', '00_NewManzo', '03_DoubleHit', '05_ThinkThink', '02_EdgeDirve', '11_Primavis', '12_SushiDojo', 'PlushProduction', 'Dangling'],
-      product: ['PlushProduction', 'Dangling', '06_StreetTyper', '07_TooHot', '01_Manzo', '00_NewManzo', '08_PoseidonSkate', '11_Primavis', '12_SushiDojo', '04_BirdStrike', '03_DoubleHit', '05_ThinkThink', '02_EdgeDirve']
-    };
-    const allProjects = (archiveOrder[track] || archiveOrder.graphics).map(key => {
+    // One ALL PROJECTS order shared by every track (the archive no longer differs per track).
+    const archiveOrder = ['07_TooHot', '08_PoseidonSkate', '01_Manzo', '06_StreetTyper', '11_Primavis', '12_SushiDojo', '00_NewManzo', '04_BirdStrike', '03_DoubleHit', '05_ThinkThink', '02_EdgeDirve', 'PlushProduction', 'Dangling'];
+    const allProjects = archiveOrder.map(key => {
       const href = Object.keys(projectTitles).find(path => path.includes(key));
       return [href, projectTitles[href]];
     });
@@ -1081,6 +1076,15 @@ function applyLanguage(language) {
   document.querySelectorAll('[data-track-select]').forEach(button => {
     button.addEventListener('click', () => applyPortfolioTrack(button.dataset.trackSelect, true));
   });
+  // DEBUG-ONLY track switcher (THIS IS HIDDEN FROM REAL VISITORS!): visible on localhost/file://,
+  // or after visiting once with ?debug=1 (sticky via localStorage; ?debug=0 turns it off again).
+  const debugParam = new URLSearchParams(window.location.search).get('debug');
+  if (debugParam === '1') localStorage.setItem('portfolio-debug', '1');
+  if (debugParam === '0') localStorage.removeItem('portfolio-debug');
+  const isLocal = location.protocol === 'file:' || ['localhost', '127.0.0.1', ''].includes(location.hostname);
+  if (isLocal || localStorage.getItem('portfolio-debug') === '1') {
+    document.querySelectorAll('.track-selector').forEach(selector => selector.classList.add('is-debug'));
+  }
   document.querySelectorAll('.language-toggle button[data-lang]').forEach(button => {
     button.addEventListener('click', () => {
       const requestedLanguage = button.dataset.lang;

@@ -83,8 +83,12 @@
             <span data-track-evidence="1">TOOLS</span>
             <span data-track-evidence="2">C++</span>
           </div>
+          <!-- DEBUG-ONLY track switcher (THIS IS HIDDEN FROM REAL VISITORS!) — only shown on localhost or
+               with ?debug=1. Tracks only change the hero copy + PROOF REEL; ALL PROJECTS and experience
+               are identical on every track. Default/primary track = graphics. -->
           <div class="track-selector" role="group" aria-label="Choose portfolio version">
             <button type="button" data-track-select="graphics" aria-pressed="true">GRAPHICS</button>
+            <button type="button" data-track-select="shaderart" aria-pressed="false">SHADER ART</button>
             <button type="button" data-track-select="software" aria-pressed="false">SOFTWARE</button>
             <button type="button" data-track-select="product" aria-pressed="false">PRODUCTION</button>
           </div>
@@ -112,7 +116,7 @@
 
           <!-- CRAWLER NOTE: the title/image/meta text below is a placeholder — js/index.js overwrites
                every [data-proof-project] card at load from portfolioTracks[track].proofProjects, per
-               the currently selected track (graphics/software/product). Read that array in
+               the currently selected track (graphics/shaderart/software/product). Read that array in
                js/index.js for the real, current content; card order there = emphasis order, first
                entry (data-proof-project="0") is the single most-emphasized project shown. -->
           <div class="proof-reel__projects">
