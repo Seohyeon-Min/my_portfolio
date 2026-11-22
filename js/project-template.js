@@ -1,11 +1,23 @@
 // 프로젝트 템플릿 렌더러
 // URL 파라미터에서 프로젝트 ID를 가져와서 해당 프로젝트를 렌더링합니다
 
+// ?lang=ko / ?lang=en in any page's URL picks the language for this tab only (sessionStorage), so the
+// kr/ shortcut stays Korean across pages without changing what the plain URLs open in next time.
+(function () {
+  const lang = new URLSearchParams(window.location.search).get('lang');
+  if (lang !== 'ko' && lang !== 'en') return;
+  sessionStorage.setItem('portfolio-language-session', lang);
+  // Drop it from the address bar, so the language toggle still wins after a reload.
+  const url = new URL(window.location.href);
+  url.searchParams.delete('lang');
+  history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+})();
+
 (function() {
   'use strict';
 
   function t(en, ko) {
-    return (localStorage.getItem('portfolio-language') || 'en') === 'ko' ? ko : en;
+    return ((sessionStorage.getItem('portfolio-language-session') || localStorage.getItem('portfolio-language')) || 'en') === 'ko' ? ko : en;
   }
 
   // Swipe-left/right to go next/prev on mobile, without hijacking vertical scroll or pinch-zoom.
@@ -58,7 +70,7 @@
       return null;
     }
     const project = projectsData[projectId];
-    const language = localStorage.getItem('portfolio-language') || 'en';
+    const language = (sessionStorage.getItem('portfolio-language-session') || localStorage.getItem('portfolio-language')) || 'en';
     const localized = project.localized && project.localized[language];
     return localized ? { ...project, ...localized } : project;
   }
@@ -1641,7 +1653,7 @@
       article.classList.add('case-card-jumpable');
       article.setAttribute('role', 'button');
       article.setAttribute('tabindex', '0');
-      const lang = localStorage.getItem('portfolio-language') || 'en';
+      const lang = (sessionStorage.getItem('portfolio-language-session') || localStorage.getItem('portfolio-language')) || 'en';
       const badge = document.createElement('span');
       badge.className = 'case-card-expand-badge';
       badge.textContent = lang === 'ko' ? '전체 스토리 보기 ↗' : 'View full story ↗';

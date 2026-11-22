@@ -16,9 +16,20 @@
 //     is not a finished, shipped piece — describe it as ongoing work, not as
 //     a completed shipped project.
 // ============================================================================
+// ?lang=ko / ?lang=en in any page's URL picks the language for this tab only (sessionStorage), so the
+// kr/ shortcut stays Korean across pages without changing what the plain URLs open in next time.
+(function () {
+  const lang = new URLSearchParams(window.location.search).get('lang');
+  if (lang !== 'ko' && lang !== 'en') return;
+  sessionStorage.setItem('portfolio-language-session', lang);
+  // Drop it from the address bar, so the language toggle still wins after a reload.
+  const url = new URL(window.location.href);
+  url.searchParams.delete('lang');
+  history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+})();
 // Bilingual UI. English is the default; the visitor's explicit choice persists.
 const supportedLanguages = ['en', 'ko'];
-const savedLanguage = localStorage.getItem('portfolio-language');
+const savedLanguage = (sessionStorage.getItem('portfolio-language-session') || localStorage.getItem('portfolio-language'));
 let currentLanguage = supportedLanguages.includes(savedLanguage) ? savedLanguage : 'en';
 
 const portfolioTracks = {
@@ -40,7 +51,7 @@ const portfolioTracks = {
     // homepage for this track. Carboom (card 2) is (IN PRODUCTION / UNFINISHED);
     // the other three are finished/shipped.
     proofProjects: [
-      { key: 'poseidon', title: 'POSEIDON SKATE', lead: 'TECHNICAL ART / SHADER', meta: 'UNITY URP · HLSL · BLENDER · TEAM PROJECT', href: 'portfolio_game/08_PoseidonSkate.html', image: 'img/WaveSimulator/img1.png' }, // <- most-emphasized: card 0
+      { key: 'poseidon', title: 'POSEIDON SKATE', lead: 'TECHNICAL ART / SHADER', meta: 'UNITY URP · HLSL · BLENDER · TEAM PROJECT', href: 'portfolio_game/08_PoseidonSkate.html', image: 'img/PoseidonSkate/hero_loop.jpg', video: 'img/PoseidonSkate/hero_loop.mp4' }, // <- most-emphasized: card 0
       { key: 'manzo', title: 'MANZO · CUSTOM RENDERER', lead: 'GRAPHICS / ENGINE PROGRAMMER', meta: 'OPENGL · PING-PONG FBO · POST-PROCESSING', href: 'portfolio_game/01_Manzo.html', image: 'img/portfolio_thumbnails/Manzo.png' },
       // (IN PRODUCTION / UNFINISHED): card still is an editor viewport frame of tool-placed planets
       // (same as its ALL PROJECTS card); the editor recording plays inside the card on hover.
@@ -69,8 +80,8 @@ const portfolioTracks = {
     // shader/rendering performance, Too Hot = character fire shader + shadow shader + VFX,
     // Street Typer = UI shaders. Manzo (C++/OpenGL renderer) left out here — it reads as engine work.
     proofProjects: [
-      { key: 'poseidon', title: 'POSEIDON SKATE', lead: 'OCEAN / WAVE SHADERS', meta: 'UNITY URP · HLSL · SHADER GRAPH · VFX', href: 'portfolio_game/08_PoseidonSkate.html', image: 'img/WaveSimulator/img1.png' }, // <- most-emphasized: card 0
-      { key: 'primavis', title: 'PRIMAVIS', lead: 'WATERCOLOR LOOK DEV', meta: 'UNITY · MATERIALS · SHADER PERFORMANCE', href: 'portfolio_game/11_Primavis.html', image: 'img/Primavis/cover.jpg' },
+      { key: 'poseidon', title: 'POSEIDON SKATE', lead: 'OCEAN / WAVE SHADERS', meta: 'UNITY URP · HLSL · SHADER GRAPH · VFX', href: 'portfolio_game/08_PoseidonSkate.html', image: 'img/PoseidonSkate/hero_loop.jpg', video: 'img/PoseidonSkate/hero_loop.mp4' }, // <- most-emphasized: card 0
+      { key: 'primavis', title: 'PRIMAVIS', lead: 'WATERCOLOR LOOK DEV', meta: 'UNITY · MATERIALS · SHADER PERFORMANCE', href: 'portfolio_game/11_Primavis.html', image: 'img/Primavis/hero_loop.jpg', video: 'img/Primavis/hero_loop.mp4' },
       { key: 'toohot', title: 'TOO HOT!', lead: 'SHADERS / VFX', meta: 'UNITY · HLSL · SHADOW SHADER · FIRE VFX', href: 'portfolio_game/07_TooHot.html', image: 'img/portfolio_thumbnails/TooHot.png' },
       { key: 'street', title: 'STREET TYPER', lead: 'UI SHADERS', meta: 'UI SHADERS · VFX · GAME FEEL', href: 'portfolio_game/06_StreetTyper.html', image: 'img/StreetTyper/title2.png' } // <- least-emphasized: card 3, last
     ]
@@ -734,13 +745,15 @@ function applyPortfolioTrack(requestedTrack, updateUrl = true) {
       meta.innerHTML = `<strong>${leadText}</strong><em>${metaText}</em>`;
     }
     if (image) {
-      image.hidden = !project.image;
+      // A card with a loop video shows the video only; its still becomes the video's poster.
+      image.hidden = !project.image || !!project.video;
       if (project.image) image.src = project.image;
       image.alt = project.image ? project.title : '';
     }
     if (video) {
       video.hidden = !project.video;
       if (project.video) {
+        if (project.image) video.poster = project.image;
         if (video.getAttribute('src') !== project.video) {
           video.src = project.video;
           video.load();
@@ -849,7 +862,9 @@ function applyLanguage(language) {
     button.setAttribute('aria-pressed', String(isActive));
   });
 
-  localStorage.setItem('portfolio-language', currentLanguage);
+  // Inside a kr/ (?lang=) session the toggle changes only that session; otherwise it is the saved choice.
+  if (sessionStorage.getItem('portfolio-language-session')) sessionStorage.setItem('portfolio-language-session', currentLanguage);
+  else localStorage.setItem('portfolio-language', currentLanguage);
 
   const portfolioApp = document.querySelector('.link-start-app');
   if (portfolioApp) {
@@ -1976,3 +1991,4 @@ document.addEventListener('DOMContentLoaded', () => {
   const hashIndex = scenes.findIndex(scene => scene.dataset.scene === hashScene);
   activateScene(hashIndex >= 0 ? hashIndex : 0, true);
 });
+

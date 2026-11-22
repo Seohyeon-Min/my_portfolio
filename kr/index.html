@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>민서현 포트폴리오</title>
+  <!-- Korean entry: /kr/ opens the portfolio in Korean and keeps it Korean on every page.
+       Query and hash carry over, e.g. /kr/?track=graphics#entry. -->
+  <script>
+    var params = new URLSearchParams(window.location.search);
+    params.set('lang', 'ko');
+    window.location.replace('../?' + params.toString() + window.location.hash);
+  </script>
+  <meta http-equiv="refresh" content="0; url=../?lang=ko">
+</head>
+<body>
+  <a href="../?lang=ko">포트폴리오로 이동</a>
+</body>
+</html>

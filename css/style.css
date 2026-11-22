@@ -3647,6 +3647,8 @@ body .return-button.project-back-button:hover {
 .link-scene--proof.is-hovering .proof-shot:not(.is-hover-active) { opacity: .5; }
 .proof-shot img, .proof-shot video { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms cubic-bezier(.2,.72,.18,1); }
 .proof-shot:hover img, .proof-shot:hover video { transform: scale(1.045); }
+/* Proof Reel loop videos are 16:9 inside portrait cards: keep each subject in frame. */
+.proof-shot[data-project-key="primavis"] video { object-position: 50% 30%; }
 .proof-shot[data-project-key="framelab"] {
   background:
     radial-gradient(circle at 72% 35%, rgba(255,255,255,0.26) 0 2%, transparent 2.3%),
@@ -5827,3 +5829,7 @@ body.simple-lightbox-open { overflow:hidden; }
   .jam-timeline li { grid-template-columns: 3.6rem 1fr; gap: 1.2rem; }
   .jam-timeline li::before { left: 3.85rem; }
 }
+
+
+/* Korean shows the personal CTA as one line: its small label is empty there. */
+.profile-personal-cta small:empty { display: none; }
