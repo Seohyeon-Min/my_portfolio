@@ -69,20 +69,22 @@ const portfolioTracks = {
       ko: '게임의 룩을 만드는 셰이더를 작성합니다.'
     },
     evidence: ['HLSL · GLSL', 'VFX', 'REAL-TIME'],
-    proofTitle: 'SURFACES, LIGHT, MOTION.',
+    proofTitle: 'SHADERS & TOOLS.',
     proofSummary: {
-      en: 'Four projects where shaders carry the look: ocean, watercolor, fire and shadows, and stylized UI.',
-      ko: '바다, 수채화, 불과 그림자, 스타일라이즈드 UI까지 셰이더가 룩을 책임진 네 개의 프로젝트입니다.'
+      en: 'Best 4 projects.',
+      ko: '베스트 4 프로젝트.'
     },
     // PROOF REEL (shaderart track) — array order IS the emphasis order: card 0 = most emphasized.
     // Tuned for rendering-TA roles (shaders/materials for environments, characters, VFX, UI + shader
     // performance): Poseidon = environment/water shaders, Primavis = watercolor look dev + measured
-    // shader/rendering performance, Too Hot = character fire shader + shadow shader + VFX,
-    // Street Typer = UI shaders. Manzo (C++/OpenGL renderer) left out here — it reads as engine work.
+    // shader/rendering performance, Champion VFX = League-style character/skill shaders + measured
+    // cost + artist tools — (IN PRODUCTION / UNFINISHED), opens shaders-first since the target
+    // posting is shader-led (tools are further down the same page), Street Typer = UI shaders.
+    // Too Hot moved out of this reel (still in ALL PROJECTS / SHADERS). Manzo left out: reads as engine work.
     proofProjects: [
       { key: 'poseidon', title: 'POSEIDON SKATE', lead: 'OCEAN / WAVE SHADERS', meta: 'UNITY URP · HLSL · SHADER GRAPH · VFX', href: 'portfolio_game/08_PoseidonSkate.html', image: 'img/PoseidonSkate/hero_loop.jpg', video: 'img/PoseidonSkate/hero_loop.mp4' }, // <- most-emphasized: card 0
       { key: 'primavis', title: 'PRIMAVIS', lead: 'WATERCOLOR LOOK DEV', meta: 'UNITY · MATERIALS · SHADER PERFORMANCE', href: 'portfolio_game/11_Primavis.html', image: 'img/Primavis/hero_loop.jpg', video: 'img/Primavis/hero_loop.mp4' },
-      { key: 'toohot', title: 'TOO HOT!', lead: 'SHADERS / VFX', meta: 'UNITY · HLSL · SHADOW SHADER · FIRE VFX', href: 'portfolio_game/07_TooHot.html', image: 'img/portfolio_thumbnails/TooHot.png' },
+      { key: 'championvfx', title: 'PROJECT: SHEDI', lead: 'RENDERING TA', meta: 'LEAGUE-STYLE CHAMPION · 49 HLSL SHADERS · 15 TOOLS', href: 'portfolio_game/13_ChampionVFX.html?focus=shaders', image: 'img/ChampionVFX/thumb_shedi.jpg' },
       { key: 'street', title: 'STREET TYPER', lead: 'UI SHADERS', meta: 'UI SHADERS · VFX · GAME FEEL', href: 'portfolio_game/06_StreetTyper.html', image: 'img/StreetTyper/title2.png' } // <- least-emphasized: card 3, last
     ]
   },
@@ -123,7 +125,7 @@ const portfolioTracks = {
     proofProjects: [
       { key: 'dangling', title: 'DANGLING*', lead: { en: 'PROJECT LEAD', ko: '프로젝트 리드' }, meta: { en: 'GAME JAM · EVENT OPERATIONS', ko: '게임잼 · 행사 운영' }, href: 'portfolio_planning/Dangling.html', image: 'img/portfolio_thumbnails/Dangling.jpg' },
       { key: 'plush', title: 'PLUSH PRODUCTION', lead: { en: 'INDEPENDENT LEAD', ko: '개인 프로젝트 리드' }, meta: { en: 'DESIGN · VENDOR · FULFILLMENT', ko: '디자인 · 외부 업체 · 배송 운영' }, href: 'portfolio_planning/PlushProduction.html', image: 'img/Plush/real1.jpg' },
-      { key: 'toohot', title: 'TOO HOT!', lead: { en: 'PROJECT LEAD', ko: '프로젝트 리드' }, meta: { en: 'TECHNICAL DIRECTION · 130+ TASK BACKLOG', ko: '테크니컬 디렉션 · 130개+ 작업 백로그' }, href: 'portfolio_game/07_TooHot.html', image: 'img/portfolio_thumbnails/TooHot.png' }
+      { key: 'toohot', title: 'TOO HOT!', lead: { en: 'PROJECT LEAD', ko: '프로젝트 리드' }, meta: { en: 'GAME JAM TECHNICAL AWARD · 130+ TASK BACKLOG', ko: '게임잼 기술상 · 130개+ 작업 백로그' }, href: 'portfolio_game/07_TooHot.html', image: 'img/portfolio_thumbnails/TooHot.png' }
     ]
   }
 };
@@ -138,6 +140,8 @@ const PROOF_HERO_MEDIA = {
   poseidon: { video: 'img/PoseidonSkate/PlayVid_bg.mp4', poster: 'img/WaveSimulator/img1.png' },
   manzo: { video: 'img/MANZO/MANZO_trailer_bg.mp4', poster: 'img/portfolio_thumbnails/Manzo.png' },
   toohot: { video: 'img/TooHot/트레일러1_low_bg.mp4', poster: 'img/TooHot/hero.png' },
+  // No capture yet: poster only. Add `video: 'img/ChampionVFX/hero_loop.mp4'` once gameplay is recorded.
+  championvfx: { poster: 'img/ChampionVFX/banner.jpg' },
   street: { video: 'img/StreetTyper/STTrailer_ko1_bg.mp4', poster: 'img/StreetTyper/hero.png' },
   carboom: { video: 'img/Carboom/TempHero_bg.mp4', poster: 'img/Carboom/hero.jpg' },
   newmanzo: { poster: 'img/portfolio_thumbnails/NewManzo.png' },
@@ -162,6 +166,7 @@ const PROOF_SKILLS = {
   dangling: ['Illustration'],
   plush: ['Illustration', 'Production'],
   toohot: ['Shaders', 'Gameplay'],
+  championvfx: ['HLSL Shaders', 'Measured Cost', 'Artist Tools', 'League Style'],
   primavis: ['Art Direction', 'Watercolor Look Dev', 'Character Modeling', 'Shader Performance']
 };
 
@@ -176,17 +181,42 @@ const PROOF_SUMMARY = {
   doublehit: { en: 'Rendering, shaders, and sprite-based rigging.', ko: '렌더링, 셰이더, 스프라이트 리깅.' },
   dangling: { en: 'Illustration work.', ko: '일러스트 작업.' },
   plush: { en: 'Illustration and production.', ko: '일러스트와 프로덕션.' },
-  toohot: { en: 'Shaders and gameplay.', ko: '셰이더와 게임플레이.' },
+  toohot: { en: 'Shaders and gameplay. Technical Award, 2026 Daegu-Gyeongbuk Game Jam.', ko: '셰이더와 게임플레이. 2026 대구경북 게임잼 기술상.' },
+  championvfx: { en: 'An original League-style champion: hand-written HLSL shaders, measured VFX cost, and the editor tools behind them.', ko: '롤 화풍 오리지널 챔피언: 직접 쓴 HLSL 셰이더, 측정한 VFX 비용, 그걸 만드는 에디터 툴.' },
   primavis: { en: 'Watercolor art direction and look dev, character modeling, and the rendering/shader performance calls that kept it running in a browser.', ko: '수채화 아트 디렉션과 룩뎁, 캐릭터 모델링, 그리고 웹 빌드에서 돌아가게 만든 렌더링·셰이더 성능 판단.' }
 };
 
 // Whichever project was added to the site most recently gets a "NEW" badge — update BOTH of these
 // when adding a new project: the proof-reel key (matches a proofProjects `key` above) and the href
 // fragment (matches the actual page filename) for the ALL PROJECTS / archive grid cards. Currently
-// Primavis (11_Primavis.html), a finished thatgamecompany game-jam build (art direction).
-// It isn't a Proof Reel card, so the key below matches no proof card on purpose.
-const NEWEST_PROJECT_KEY = 'primavis';
-const NEWEST_PROJECT_HREF_FRAGMENT = '11_Primavis.html';
+// Champion VFX (13_ChampionVFX.html), a personal rendering-TA project still (IN PRODUCTION / UNFINISHED).
+// It is also the shaderart track's third Proof Reel card, so its key matches that card too.
+const NEWEST_PROJECT_KEY = 'championvfx';
+const NEWEST_PROJECT_HREF_FRAGMENT = '13_ChampionVFX.html';
+// A project listed in two ALL PROJECTS categories (Champion VFX: SHADERS and TOOLS, same page with
+// a different ?focus) is still one project, so hovering either card lights up the other one too.
+// Delegated on the grid, so it survives refreshArchiveLayout() moving cards between categories.
+function initArchiveTwinHover() {
+  const grid = document.querySelector('.link-archive-grid');
+  if (!grid || grid.dataset.twinHover) return;
+  grid.dataset.twinHover = 'true';
+  const pageOf = card => (card.getAttribute('href') || '').split(/[?#]/)[0];
+  const clear = () => grid.querySelectorAll('a.is-twin-hover').forEach(card => card.classList.remove('is-twin-hover'));
+  grid.addEventListener('pointerover', event => {
+    const card = event.target.closest('a');
+    if (!card || !grid.contains(card)) return;
+    clear();
+    const page = pageOf(card);
+    grid.querySelectorAll('a').forEach(other => {
+      if (other !== card && pageOf(other) === page) other.classList.add('is-twin-hover');
+    });
+  });
+  grid.addEventListener('pointerout', event => {
+    const card = event.target.closest('a');
+    if (card && !card.contains(event.relatedTarget)) clear();
+  });
+}
+
 function applyNewestProjectBadge() {
   document.querySelectorAll('.link-archive-grid a, .portfolio__item[href]').forEach(card => {
     card.classList.toggle('is-new-project', Boolean(card.getAttribute('href')?.includes(NEWEST_PROJECT_HREF_FRAGMENT)));
@@ -626,11 +656,13 @@ function refreshArchiveLayout() {
   // proofProjects above. SHADERS through TOOLS are equal-weight "main" categories (5 across on
   // desktop); PRODUCTION is deliberately last and lower-emphasis (see its own note below).
   const groups = [
-    ['SHADERS', 'Shaders and real-time rendering effects.', '셰이더를 활용한 그래픽 효과와 렌더링 실험들입니다.', ['07_TooHot.html', 'PoseidonSkate', '05_ThinkThink.html']],
+    // CHAMPION VFX (IN PRODUCTION / UNFINISHED) leads both SHADERS and TOOLS (first = largest card)
+    // as two cards for the same page: ?focus=shaders / ?focus=tools only changes that page's section order.
+    ['SHADERS', 'Shaders and real-time rendering effects.', '셰이더를 활용한 그래픽 효과와 렌더링 실험들입니다.', ['ChampionVFX.html?focus=shaders', '07_TooHot.html', 'PoseidonSkate', '05_ThinkThink.html']],
     // TOOLS holds Carboom and Ruin Forge, BOTH (IN PRODUCTION / UNFINISHED):
     // Carboom is an ongoing Unreal Engine team project, Ruin Forge an ongoing personal Blender
     // Geometry Nodes tool. Neither is shipped/finished — describe them as work-in-progress.
-    ['TOOLS', 'Artist-facing editor tools that help artists work without touching code.', '코드를 몰라도 아티스트가 직접 다룰 수 있게 돕는 에디터 툴입니다.', ['09_Carboom.html', '10_RuinForge.html']],
+    ['TOOLS', 'Artist-facing editor tools that help artists work without touching code.', '코드를 몰라도 아티스트가 직접 다룰 수 있게 돕는 에디터 툴입니다.', ['ChampionVFX.html?focus=tools', '09_Carboom.html', '10_RuinForge.html']],
     ['VISUALS', 'Art, UI, and VFX for interactive experiences.', '아트, UI/UX, 이펙트 등 비주얼 중심의 작업물입니다.', ['06_StreetTyper.html', '11_Primavis.html', '12_SushiDojo.html', '00_NewManzo.html', 'ArtGallery.html']],
     ['GAME PROGRAMMING', 'Gameplay, systems, and engine development.', '게임플레이, 시스템, 엔진 개발 등 프로그래밍 기반의 프로젝트입니다.', ['04_BirdStrike.html', '03_DoubleHit.html', '02_EdgeDirve.html']],
     ['RENDERING', 'Rendering pipelines and custom renderer experiments.', '렌더링 파이프라인과 커스텀 렌더러, 최적화 관련 프로젝트입니다.', ['01_Manzo.html']],
@@ -771,6 +803,7 @@ function applyPortfolioTrack(requestedTrack, updateUrl = true) {
   const proofProjectsGrid = document.querySelector('.proof-reel__projects');
   proofProjectsGrid?.classList.toggle('is-four', profile.proofProjects.length === 4);
   applyNewestProjectBadge();
+  initArchiveTwinHover();
   // Re-warm for whichever videos are visible on this track now — a no-op (cache hit) for ones
   // already warmed, real work only for a track being shown for the first time this visit.
   ensureProofVideos();
@@ -881,8 +914,8 @@ function applyLanguage(language) {
     const activeTrack = new URLSearchParams(window.location.search).get('track') || localStorage.getItem('portfolio-track') || 'graphics';
     if (false && archiveGrid && activeTrack === 'graphics') {
     const groups = [
-      ['SHADERS', ['07_TooHot.html', 'PoseidonSkate', '05_ThinkThink.html']],
-      ['TOOLS', ['09_Carboom.html', '10_RuinForge.html']],
+      ['SHADERS', ['ChampionVFX.html?focus=shaders', '07_TooHot.html', 'PoseidonSkate', '05_ThinkThink.html']],
+      ['TOOLS', ['ChampionVFX.html?focus=tools', '09_Carboom.html', '10_RuinForge.html']],
       ['VISUALS', ['00_NewManzo.html', '06_StreetTyper.html', '11_Primavis.html', '12_SushiDojo.html', 'ArtGallery.html']],
       ['GAME PROGRAMMING', ['04_BirdStrike.html', '03_DoubleHit.html', '02_EdgeDirve.html']],
       ['RENDERING', ['01_Manzo.html']],
@@ -914,6 +947,7 @@ function applyLanguage(language) {
       '09_Carboom.html': 'Unreal Engine C++ Python Perforce Jira',
       '10_RuinForge.html': 'Blender Python',
       '11_Primavis.html': 'Unity HLSL C# FMOD GitHub',
+      '13_ChampionVFX.html': 'Unity HLSL C# Blender Python Substance Designer',
       '12_SushiDojo.html': 'Unity HLSL C# GitHub',
       '00_NewManzo.html': 'C# FMOD HLSL Clip Studio Paint Aseprite Spriter Pro GitHub', '01_Manzo.html': 'C++ OpenGL GLSL Custom Engine Clip Studio Paint GitHub RenderDoc',
       '03_DoubleHit.html': 'C++ GLSL OpenGL Spriter Pro Clip Studio Paint GitHub', '04_BirdStrike.html': 'C++ Clip Studio Paint Cakewalk raylib GitHub',
@@ -1015,13 +1049,14 @@ function applyLanguage(language) {
       'portfolio_game/03_DoubleHit.html': 'DOUBLE HIT',
       'portfolio_game/05_ThinkThink.html': 'THINK THINK',
       'portfolio_game/02_EdgeDirve.html': 'EDGE DRIVE',
+      'portfolio_game/13_ChampionVFX.html': 'PROJECT: SHEDI',
       'portfolio_game/11_Primavis.html': 'PRIMAVIS',
       'portfolio_game/12_SushiDojo.html': 'SUSHI DOJO',
       'portfolio_planning/Dangling.html': 'DANGLING*',
       'portfolio_planning/PlushProduction.html': 'PLUSH PRODUCTION'
     };
     // One ALL PROJECTS order shared by every track (the archive no longer differs per track).
-    const archiveOrder = ['07_TooHot', '08_PoseidonSkate', '01_Manzo', '06_StreetTyper', '11_Primavis', '12_SushiDojo', '00_NewManzo', '04_BirdStrike', '03_DoubleHit', '05_ThinkThink', '02_EdgeDirve', 'PlushProduction', 'Dangling'];
+    const archiveOrder = ['13_ChampionVFX', '07_TooHot', '08_PoseidonSkate', '01_Manzo', '06_StreetTyper', '11_Primavis', '12_SushiDojo', '00_NewManzo', '04_BirdStrike', '03_DoubleHit', '05_ThinkThink', '02_EdgeDirve', 'PlushProduction', 'Dangling'];
     const allProjects = archiveOrder.map(key => {
       const href = Object.keys(projectTitles).find(path => path.includes(key));
       return [href, projectTitles[href]];
@@ -1105,7 +1140,8 @@ function applyLanguage(language) {
       const requestedLanguage = button.dataset.lang;
       if (requestedLanguage === currentLanguage) return;
       const languageUrl = new URL(window.location.href);
-      const activeContributionTab = document.querySelector('.contribution-tab.active');
+      // Focus tabs (stacked pages, e.g. ChampionVFX) keep their state in ?focus, not contributionTab.
+      const activeContributionTab = document.querySelector('.contribution-tab.active:not([data-focus-tab])');
       if (activeContributionTab) {
         const contributionCategory = activeContributionTab.dataset.sourceCategory || activeContributionTab.dataset.category || 'main';
         sessionStorage.setItem('portfolio-contribution-tab', contributionCategory);
@@ -1192,6 +1228,7 @@ const graphicsCategoryByProject = {
   '05_ThinkThink.html': ['shader', 'visual'],
   '06_StreetTyper.html': ['shader', 'visual'],
   '07_TooHot.html': ['shader', 'visual'],
+  '13_ChampionVFX.html': ['shader', 'visual', 'renderer'],
   '11_Primavis.html': ['shader', 'visual'],
   '12_SushiDojo.html': ['visual'],
   '08_demo_fun.html': ['shader', 'visual', 'renderer']

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project: Shedi — Min Seohyeon Portfolio</title>
+  <meta name="description" content="Project: Shedi: an original League of Legends-style champion with 49 HLSL code shaders, ink-wash skill VFX, measured optimization, and 15 artist-facing Unity tools.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PROJECT: SHEDI — Min Seohyeon Portfolio">
+  <meta property="og:description" content="Shaders, skill VFX and artist tools for an original League-style champion, built as rendering technical art practice.">
+  <meta property="og:image" content="https://seohyeon-min.github.io/my_portfolio/img/ChampionVFX/banner.jpg">
+  <meta property="og:url" content="https://seohyeon-min.github.io/my_portfolio/portfolio_game/13_ChampionVFX.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../img/icon.png">
+  <link rel="stylesheet" href="../external/normalize.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@200..900&family=Source+Sans+3:wght@200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=20261204f">
+</head>
+<body>
+<!-- CRAWLER NOTE: every element below is an empty/placeholder shell that js/project-template.js fills in at runtime from js/projects-data.js["13_ChampionVFX"] and the "ChampionVFX case study" block in that file -- read those for the real content. This project is (IN PRODUCTION / UNFINISHED), due 2027-01-04; describe it as ongoing work. -->
+<section class="crawler-fallback visually-hidden" aria-hidden="false">
+  <h1>Project: Shedi</h1>
+  <p class="crawler-status"><strong>(IN PRODUCTION / UNFINISHED)</strong> Personal Unity 6 URP project, due January 4, 2027. <strong>Authorship, stated explicitly:</strong> all art (character, ink textures, flipbooks, Substance graphs) is mine and nothing is extracted from League of Legends. Code is written with AI assistance; I set the visual targets, compare options and choose each approach, and keep every line explainable.</p>
+  <h2>Role</h2>
+  <p>Rendering Technical Art (solo)</p>
+  <h2>Tools</h2>
+  <p>Unity 6 URP, HLSL, C#, Blender, Substance Designer, Python</p>
+  <h2>What it shows</h2>
+  <ul>
+    <li>An original hooded shadow champion in League's art style, with passive + QWER playable on a mid lane using League's top-down camera (56°, 34 m, FOV 38) and controls.</li>
+    <li>49 hand-written HLSL shaders: character body and aura (inverted hull, smooth normals baked to tangents), skill VFX, ground effects (ray–cylinder interior-mapped shadow gate), range indicators.</li>
+    <li>Measured optimization: a fixed-condition VFX benchmark (ms, worst 1%, CPU/GPU split, A-B-A drift cancelling). In a build, the whole kit costs GPU +3.85 ms under a 16-lane stress load, and per-part A-B-A runs show the R prism floor (seven overlapping transparent layers) is ~73% of it, the next optimization target. Earlier, in the editor, the basic-attack set's one bottleneck (hit fog, ~60% of GPU cost) was cut from 16 texture reads per pixel to 1 by baking its pattern.</li>
+    <li>15 artist-facing tools: VFX Maker (play any VFX without Play mode), Shader Variable Viewer (node-style previews of code-shader intermediates), Fog Pattern Baker, Noise Baker, Material Baker, Material Usage Finder, smooth normal baker, texture import rules, character update pipeline.</li>
+  </ul>
+</section>
+  <header class="navbar"><div class="navbar-logo">MSH</div><nav class="navbar-menu"><a href="../index.html#home">Home</a><a href="../index.html#projects">Projects</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav></header>
+  <header class="video-hero"><img src="" alt="Poster" class="bird-image"><div class="video-overlay"><h1 class="game-title-bird">PROJECT: SHEDI</h1><p class="game-subtitle-bird">Shaders, skill VFX and artist tools for an original League-style champion</p></div></header>
+  <main class="main-content"><section class="main-background-section"></section><section class="rounded-section"></section><button class="return-button" onclick="window.history.back()"><span class="arrow-icon">&larr;</span><span class="button-text">Return</span></button></main>
+  <footer class="footer"><a href="mailto:weare1842@gmail.com" class="footer__link">weare1842@gmail.com</a></footer>
+  <script src="../js/projects-data.js?v=20261217a"></script><script src="../js/project-template.js?v=20261204m"></script><script src="../js/index.js?v=20261204h"></script>
+</body>
+</html>

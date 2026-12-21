@@ -3852,13 +3852,17 @@ body .return-button.project-back-button:hover {
   text-decoration: none;
   transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
 }
-.link-archive-grid a:hover { z-index: 2; transform: translateY(-0.3rem); border-color: var(--ls-blue); background: white; }
+.link-archive-grid a:hover,
+/* is-twin-hover: the other card of a project listed twice (Champion VFX in SHADERS and TOOLS)
+   lights up with the one being hovered — see initArchiveTwinHover() in index.js. */
+.link-archive-grid a.is-twin-hover { z-index: 2; transform: translateY(-0.3rem); border-color: var(--ls-blue); background: white; }
 /* These cards had no custom focus style, so clicking one showed the browser's native focus
    ring (color follows the OS/browser accent setting — can render green, not just blue) on
    top of everything else. Replace it with the same border-color cue used on hover. */
 .link-archive-grid a:focus-visible { outline: none; z-index: 2; border-color: var(--ls-blue); }
 .link-archive-grid img, .link-archive-grid video { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease; }
-.link-archive-grid a:hover img, .link-archive-grid a:hover video { transform: scale(1.04); }
+.link-archive-grid a:hover img, .link-archive-grid a:hover video,
+.link-archive-grid a.is-twin-hover img, .link-archive-grid a.is-twin-hover video { transform: scale(1.04); }
 .archive-card__copy { position: absolute; inset: 42% 0 0; display: grid; align-content: end; gap: 0.1rem; padding: 0.48rem; background: linear-gradient(transparent, rgba(10,14,28,0.9)); color: #fff; }
 .link-archive-grid b { font-size: 0.72rem; }
 .archive-featured-star { color:#f1b83b; font-size:.82em; text-shadow:0 .12rem .4rem rgba(241,184,59,.35); }
@@ -3868,6 +3872,7 @@ body .return-button.project-back-button:hover {
 .link-archive-grid i strong::after { content:":"; margin-left:.18rem; }
 .link-archive-grid i span { min-width:0; color:rgba(255,255,255,.82); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .link-archive-grid a:hover i,
+.link-archive-grid a.is-twin-hover i,
 .link-archive-grid a:focus-visible i { max-height: 1.2rem; opacity: 1; transform: translateY(0); }
 /* Fundamentals trigger now lives inside the SHADERS overview card's footer (replacing its "view all"
    link) instead of as a full-width bar under the whole grid. */
@@ -3909,6 +3914,12 @@ body .return-button.project-back-button:hover {
 .experience-card--event h3 { margin-top:.7rem; }
 .experience-resume { display: inline-flex; margin-top: 1rem; padding: 0.7rem 0.9rem; border-radius: 999px; background: var(--ls-blue); color: white; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; text-decoration: none; transition:background 180ms ease,transform 180ms ease,box-shadow 180ms ease; }
 .experience-resume-actions { display:flex; flex-wrap:wrap; gap:.55rem; align-items:center; }
+/* Awards line beside the resume button: plain text in the experience cards' own type style
+   (small blue label like the card dates + dark bold line), no capsule or badge. */
+.experience-award { display:inline-flex; align-items:baseline; gap:.7rem; margin-top:1rem; margin-left:.6rem; color:#171b2d; text-decoration:none; }
+.experience-award small { color:var(--ls-blue); font-size:.56rem; font-weight:800; letter-spacing:.12em; }
+.experience-award span { font-size:.72rem; font-weight:800; letter-spacing:.01em; border-bottom:1px solid transparent; transition:border-color 160ms ease, color 160ms ease; }
+.experience-award:hover span { color:var(--ls-blue); border-bottom-color:currentColor; }
 .experience-resume--alternate { background:transparent; color:var(--ls-blue); border:1px solid color-mix(in srgb,var(--ls-blue) 38%,transparent); box-shadow:none; }
 .experience-resume--alternate:hover { color:#fff; }
 .experience-resume.is-hidden,
@@ -5777,9 +5788,9 @@ body.simple-lightbox-open { overflow:hidden; }
 .media-slot { margin: 0; }
 .media-slot.is-clickable { cursor: zoom-in; }
 .media-slot__frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.8rem; border: 1.5px dashed rgba(127, 127, 127, 0.45); background: rgba(127, 127, 127, 0.08); }
-.media-slot__frame:has(img) { border-style: solid; border-color: transparent; }
-.media-slot__frame:has(img) .media-slot__placeholder { display: none; }
-.media-slot__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.media-slot__frame:has(img), .media-slot__frame:has(video) { border-style: solid; border-color: transparent; }
+.media-slot__frame:has(img) .media-slot__placeholder, .media-slot__frame:has(video) .media-slot__placeholder { display: none; }
+.media-slot__frame img, .media-slot__frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .media-slot__placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; padding: 1rem; text-align: center; opacity: 0.7; }
 .media-slot__placeholder small { font-family: 'Source Code Pro', monospace; font-size: 0.75rem; word-break: break-all; }
 .media-slot figcaption { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 0.5rem; }
@@ -5833,3 +5844,56 @@ body.simple-lightbox-open { overflow:hidden; }
 
 /* Korean shows the personal CTA as one line: its small label is empty there. */
 .profile-personal-cta small:empty { display: none; }
+
+.jam-shader-list { line-height: 2; }
+.jam-shader-list code { display: inline-block; margin: 0 .15rem; padding: .1rem .45rem; border: 1px solid var(--case-line); border-radius: .4rem; font-size: .72rem; color: var(--case-ink); background: rgba(255,255,255,.7); }
+
+/* ChampionVFX tool blocks: big tool name first, then why / what / how. */
+.cv-tool { margin: 2.2rem 0 0; padding-top: 2rem; border-top: 1px solid var(--case-line); }
+.cv-tool:first-of-type { border-top: 0; padding-top: .5rem; }
+.cv-tool__num { color: var(--case-blue); font-size: .72rem; font-weight: 800; letter-spacing: .14em; }
+.cv-tool__name { margin: .3rem 0 .4rem; color: var(--case-ink); font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.1; letter-spacing: -.03em; }
+.cv-tool__one { margin: 0; color: var(--case-ink); font-size: clamp(1rem, 1.6vw, 1.15rem); font-weight: 600; }
+.cv-tool .media-slot-grid { grid-template-columns: 1fr; }
+.cv-tool__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.cv-tool__grid section { padding: 1rem 1.1rem; border: 1px solid var(--case-line); border-radius: 1rem; background: rgba(255,255,255,.75); }
+.cv-tool__grid h4 { margin: 0 0 .5rem; color: var(--case-blue); font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.cv-tool__grid p, .cv-tool__grid li { color: var(--case-muted); font-size: .88rem; line-height: 1.6; }
+.cv-tool__grid ul { margin: 0; padding-left: 1.1rem; }
+@media (max-width: 900px) { .cv-tool__grid { grid-template-columns: 1fr; } }
+
+/* Capture guide shown inside an empty media slot (renderMediaSlots `need`): what to record or
+   screenshot for this spot. Disappears with the placeholder once the file exists. */
+.media-slot__need { display: block; max-width: 34rem; font-style: normal; font-size: .82rem; line-height: 1.5; color: var(--case-ink, #171b2d); opacity: .85; }
+.media-slot__placeholder { overflow: auto; }
+.media-slot__placeholder strong { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 760px) { .media-slot__frame:not(:has(img)):not(:has(video)) { aspect-ratio: auto; min-height: 12rem; } .media-slot__frame:not(:has(img)):not(:has(video)) .media-slot__placeholder { position: static; } }
+
+/* 왼쪽 주제별 바로가기 (renderTopicNavigation). 본문 왼쪽 여백에만 띄우고, 여백이 좁으면 숨긴다. */
+.topic-nav { display:none; }
+@media (min-width: 1440px) {
+  .topic-nav {
+    display:flex; flex-direction:column; gap:.15rem;
+    position:fixed; left:3.6rem; top:50%; transform:translateY(-50%); z-index:900; /* 4.5rem: 왼쪽 프로젝트 이동 화살표를 피함 */
+    width:calc((100vw - 76rem) / 2 - 4.4rem); max-width:13rem; max-height:80vh; overflow-y:auto;
+    padding:.6rem 0; font-size:clamp(.72rem, .55vw, .8rem); line-height:1.3;
+  }
+  .topic-nav__item {
+    display:block; padding:.28rem .7rem; border-left:2px solid rgba(54,72,132,.15);
+    color:#626b83; text-decoration:none; font-weight:700; transition:color .15s, border-color .15s;
+  }
+  .topic-nav__item--sub { padding-left:1.2rem; font-weight:500; }
+  .topic-nav { transition:opacity .2s; }
+  .topic-nav--away { opacity:0; pointer-events:none; }
+  .topic-nav__item { overflow-wrap:anywhere; }
+  .topic-nav__item:hover { color:#171b2d; }
+  .topic-nav__item.active { color:#496fe8; border-left-color:#496fe8; }
+  body.asset-lightbox-open .topic-nav, body.hero-lightbox-open .topic-nav { display:none; }
+}
+
+/* Champion page: concept art beside the lore paragraph (floats right, the skills table clears it). */
+.cv-concept { float:right; width:min(34%, 300px); margin:0 0 1rem 1.5rem; }
+.cv-concept img { display:block; width:100%; border-radius:.8rem; }
+.cv-concept figcaption { margin-top:.35rem; font-size:.75rem; color:#626b83; text-align:center; }
+.jam-case:has(.cv-concept) .decision-table-wrap { clear:both; }
+@media (max-width: 760px) { .cv-concept { float:none; width:100%; margin:0 0 1rem; } }

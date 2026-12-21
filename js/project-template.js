@@ -666,6 +666,25 @@
     // renderGameIntro에서 처리하므로 여기서는 아무것도 하지 않음
   }
 
+  // Switching language reloads a project page (see the language toggle in index.js), which saves
+  // the scroll position first. Tabbed pages restore it in their tab setup below; stacked and
+  // tab-less pages call this instead. Restores once now and once more after images finish
+  // loading (they can shift the layout), unless the visitor has scrolled in between.
+  function restoreLanguageScroll() {
+    const raw = sessionStorage.getItem('portfolio-language-scroll');
+    if (raw === null) return;
+    sessionStorage.removeItem('portfolio-language-scroll');
+    const target = Number(raw);
+    if (!Number.isFinite(target)) return;
+    requestAnimationFrame(() => window.scrollTo({ top: target, behavior: 'auto' }));
+    let userScrolled = false;
+    const markUser = () => { userScrolled = true; };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(name => window.addEventListener(name, markUser, { once: true, passive: true }));
+    const again = () => { if (!userScrolled) window.scrollTo({ top: target, behavior: 'auto' }); };
+    if (document.readyState === 'complete') setTimeout(again, 120);
+    else window.addEventListener('load', again, { once: true });
+  }
+
   // Contributions 섹션 렌더링 (탭 방식)
   function renderContributions(project) {
     const roundedSection = document.querySelector('.rounded-section');
@@ -694,11 +713,13 @@
       `;
 
       roundedSection.insertAdjacentHTML('beforeend', emptyContributionsHTML);
+      restoreLanguageScroll();
       return;
     }
 
     // Long-form case studies can opt out of tabs so every contribution reads
-    // as one continuous production story.
+    // as one continuous production story. Optional `focusTabs` draws the same tab bar as tabbed
+    // pages, but a tab only reorders the stacked sections (nothing is hidden) — see ChampionVFX.
     if (project.contributions.layout === 'stacked') {
       const renderSection = (section) => {
         let sectionHTML = `<article class="contribution-stack-card">`;
@@ -726,15 +747,26 @@
         return sectionHTML + `</article>`;
       };
 
-      const stackedHTML = `
+      // Optional `intro`: a "Project Overview" card drawn above Contributions (used with
+      // hideOverview to replace the default overview), so the tabs lead straight into tab content.
+      const intro = project.contributions.intro;
+      const introHTML = intro ? `
+        <section class="contributions-tabs-section contribution-intro">
+          <h2 class="highlighted-title">${intro.title}</h2>
+          <article class="contribution-stack-card">${intro.html}</article>
+        </section>
+      ` : '';
+      const stackedHTML = introHTML + `
         <section class="contributions-tabs-section contributions-stacked-section">
           <h2 class="highlighted-title">Contributions</h2>
+          ${project.contributions.focusTabs ? `<div class="contributions-tabs contributions-tabs--focus">${project.contributions.focusTabs.map(tab => `<button type="button" class="contribution-tab${tab.active ? ' active' : ''}" data-focus-tab="${tab.id}">${tab.active ? '<span class="crown-icon">👑</span>' : ''}<span>${tab.label}</span></button>`).join('')}</div>` : ''}
           <div class="contributions-stack">
             ${project.contributions.sections.map(renderSection).join('')}
           </div>
         </section>
       `;
       roundedSection.insertAdjacentHTML('beforeend', stackedHTML);
+      restoreLanguageScroll();
       return;
     }
 
@@ -1015,7 +1047,8 @@
 
   function labelTooHotMedia(project) {
     if (getProjectId() !== '07_TooHot') return;
-    const figures = document.querySelectorAll('.contribution-tab-content figure');
+    // Only the Art tab's two plain figures (UI card, effect reel); media slots carry their own captions.
+    const figures = document.querySelectorAll('.contribution-tab-content figure:not(.media-slot)');
     figures.forEach((figure, index) => {
       let caption = figure.querySelector('figcaption');
       if (!caption) {
@@ -1498,6 +1531,7 @@
       prioritizeContributions(project);
       placeExperience(project);
       renderWaypointNavigation(project);  // 이정표 네비게이션
+      renderTopicNavigation();            // 왼쪽 주제별 바로가기
       setupWaypointLightboxVisibility();
       enableAssetLightbox();        // 아트 탭 등의 에셋 그리드를 클릭하면 크게 보기
       enableCaseCardHeroJump();     // 케이스 카드를 클릭하면 해당 히어로 패널로 스크롤
@@ -1664,6 +1698,85 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
       });
     });
+  }
+
+  // 왼쪽 주제별 바로가기: 페이지의 큰 구역(개요·트레일러·기여)과, 기여 안의 주제 제목(h2)을
+  // 왼쪽 여백에 띄우고 지금 읽는 주제를 표시한다. 주제 이름은 섹션의 짧은 머리말(.jam-kicker)이
+  // 있으면 그것, 없으면 제목 글자를 쓴다. 탭이 있는 페이지는 탭을 바꾸면 그 탭의 주제로 다시 만든다.
+  // 여백이 좁은 화면에서는 CSS로 숨긴다(본문을 가리지 않게).
+  function renderTopicNavigation() {
+    const visible = el => el && el.offsetParent !== null;
+    const slug = (text, i) => 'topic-' + (text.toLowerCase().replace(/[^a-z0-9\uac00-\ud7a3]+/g, '-').replace(/^-|-$/g, '') || i);
+
+    function collect() {
+      const items = [];
+      const top = [
+        [document.querySelector('.experience-section'), t('Roles', '역할')],
+        [document.getElementById('game-intro'), t('Overview', '소개')],
+        [document.getElementById('trailer'), t('Trailer', '트레일러')],
+        [document.querySelector('.gallery-wrapper'), t('Gallery', '갤러리')]
+      ];
+      top.forEach(([el, label]) => { if (visible(el)) items.push({ el, label, sub: false }); });
+
+      document.querySelectorAll('.contributions-tabs-section').forEach(section => {
+        if (!visible(section)) return;
+        const title = section.querySelector(':scope > h2.highlighted-title');
+        if (title) items.push({ el: section, label: title.textContent.trim(), sub: false });
+        if (section.classList.contains('contribution-intro')) return; // 개요 카드는 위 항목 하나로 충분
+        section.querySelectorAll('h2:not(.highlighted-title)').forEach((h, i) => {
+          if (!visible(h)) return;
+          const kicker = h.closest('.jam-case')?.querySelector(':scope > .jam-kicker');
+          const label = (kicker ? kicker.textContent : h.textContent).trim();
+          const target = h.closest('.jam-case') || h;
+          if (!target.id) target.id = slug(label, i);
+          items.push({ el: target, label, sub: true });
+        });
+      });
+      return items.sort((x, y) => (x.el.compareDocumentPosition(y.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    }
+
+    let items = [];
+    let nav = null;
+    function build() {
+      nav?.remove();
+      items = collect();
+      if (items.filter(it => it.sub).length < 2) { nav = null; return; } // 주제가 거의 없으면 띄우지 않는다
+      nav = document.createElement('nav');
+      nav.className = 'topic-nav';
+      nav.setAttribute('aria-label', t('On this page', '이 페이지'));
+      nav.innerHTML = items.map((it, i) => {
+        const id = it.el.id || (it.el.id = 'topic-top-' + i);
+        return `<a href="#${id}" class="topic-nav__item${it.sub ? ' topic-nav__item--sub' : ''}">${it.label}</a>`;
+      }).join('');
+      nav.addEventListener('click', e => {
+        const link = e.target.closest('a');
+        if (!link) return;
+        e.preventDefault();
+        document.getElementById(link.getAttribute('href').slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      document.body.appendChild(nav);
+      update();
+    }
+
+    function update() {
+      if (!nav) return;
+      const line = window.scrollY + window.innerHeight * 0.3;
+      let active = -1;
+      items.forEach((it, i) => { if (it.el.getBoundingClientRect().top + window.scrollY <= line) active = i; });
+      nav.querySelectorAll('.topic-nav__item').forEach((a, i) => a.classList.toggle('active', i === active));
+      // 맨 위 배너가 화면에 크게 보이는 동안은 숨긴다(좁은 화면에서 배너와 겹치지 않게).
+      const hero = document.getElementById('title') || document.querySelector('.video-hero');
+      nav.classList.toggle('topic-nav--away', !!hero && hero.getBoundingClientRect().bottom > window.innerHeight * 0.35);
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    document.addEventListener('click', e => {
+      if (e.target.closest('.contribution-tab')) setTimeout(build, 60); // 탭 내용이 바뀐 뒤 다시 만든다
+    });
+    build();
+    // 이미지가 늦게 로드되며 위치가 바뀌므로 한 번 더 맞춘다.
+    window.addEventListener('load', update);
   }
 
   function setupWaypointLightboxVisibility() {

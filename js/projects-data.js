@@ -3899,6 +3899,57 @@ def unlock_selected():
     }
   },
 
+  // (IN PRODUCTION / UNFINISHED) ChampionVFX: personal Unity 6 URP project, due 2027-01-04. An
+  // original League-style champion's shaders, skill VFX and artist-facing tools. This entry is a
+  // shell; the page body is set in the "ChampionVFX case study" block near the end of this file.
+  "13_ChampionVFX": {
+    type: "game",
+    title: "PROJECT: SHEDI",
+    subtitle: "Shaders, skill VFX and artist tools for an original League-style champion",
+    pageTitle: "Project: Shedi — Min Seohyeon Portfolio",
+    heroType: "image",
+    heroMedia: "../img/ChampionVFX/banner.jpg",
+    overviewImage: "../img/ChampionVFX/banner.jpg",
+    overview: "A rendering technical-art project in League of Legends' art style: an original hooded shadow champion with a full kit (passive + QWER) playable on a mid lane with League's top-down camera and controls. I'm building its character shaders and ink-wash skill VFX as HLSL code (no Shader Graph), measuring their cost under fixed conditions, and building the editor tools that let artists see and adjust every effect without touching code.",
+    features: [
+      "Shaders: 49 HLSL shaders written as code (no Shader Graph) for the character body and aura, skill VFX, ground effects and range indicators",
+      "Measured optimization: a fixed-condition benchmark with drift cancelling; the one real bottleneck cut from 16 texture reads per pixel to 1",
+      "Artist tools: 15 editor tools, including a no-Play VFX previewer and a node-style viewer for code shader intermediates",
+      "3D math in practice: ray–cylinder interior mapping, view-space depth offsets in meters, perspective depth non-linearity",
+      "Readability: every skill designed to read instantly from League's top-down camera, with damage timed to the VFX beat"
+    ],
+    experience: {
+      role: "Rendering Technical Art (solo)",
+      period: "2026 – 2027 · Personal project",
+      description: "Solo project. All art (the character, ink textures, flipbooks and Substance graphs) is mine, and nothing is extracted from League of Legends. Code is written with AI assistance: I set the visual targets, compare the options and choose each approach, and keep every line explainable, backed by a devlog of symptom → cause → fix entries and separate study notes on the rendering concepts involved."
+    },
+    tools: "Unity 6 URP · HLSL · C# · Blender · Substance Designer · Python",
+    trailers: [],
+    videos: [],
+    contributions: { sections: [] },
+    source: null,
+    localized: {
+      ko: {
+        subtitle: "롤 화풍 오리지널 챔피언의 셰이더, 스킬 VFX, 아티스트용 툴",
+        overview: "League of Legends 화풍의 렌더링 테크니컬 아트 프로젝트입니다. 망토를 쓴 그림자 챔피언을 직접 설계해, 롤과 같은 탑뷰 카메라와 조작으로 패시브와 QWER을 미드 라인에서 실제로 쓸 수 있게 만들었습니다. 캐릭터 셰이더와 수묵 스타일 스킬 VFX를 HLSL 코드로 만들고, 고정된 조건에서 비용을 측정하며, 아티스트가 코드를 몰라도 모든 이펙트를 보고 조절할 수 있는 에디터 툴을 함께 만들고 있습니다.",
+        features: [
+          "셰이더: 캐릭터 바디와 오라, 스킬 VFX, 바닥 이펙트, 범위 인디케이터용 HLSL 셰이더 49개 (Shader Graph 없이 코드)",
+          "측정 기반 최적화: 드리프트를 상쇄하는 고정 조건 벤치마크로 진짜 병목 한 곳만 찾아 픽셀당 텍스처 16번 → 1번",
+          "아티스트 툴: Play 없이 VFX를 재생하는 미리보기, 코드 셰이더 중간값을 노드처럼 보는 뷰어 등 15개",
+          "실전 3D 수학: 광선-원통 인테리어 매핑, 뷰 공간 미터 단위 깊이 오프셋, 원근 깊이의 비선형성",
+          "가독성: 모든 스킬을 롤 탑뷰에서 바로 읽히게 설계하고 피해 타이밍을 VFX 박자에 맞춤"
+        ],
+        experience: {
+          role: "렌더링 테크니컬 아트 (개인)",
+          period: "2026 – 2027 · 개인 프로젝트",
+          description: "개인 프로젝트입니다. 캐릭터, 먹 텍스처, 플립북, Substance 그래프 등 아트는 전부 직접 만들었고 롤에서 추출한 에셋은 쓰지 않습니다. 코드는 AI의 도움으로 작성하며, 시각적 목표를 정하고 방법을 비교해 고르는 일은 제가 합니다. 모든 코드를 설명할 수 있도록 증상 → 원인 → 해결 형식의 개발 로그와 렌더링 개념 정리 노트를 함께 쓰고 있습니다."
+        },
+        contributions: { sections: [] },
+        source: null
+      }
+    }
+  },
+
   "07_TooHot": {
     type: "game",
     pinned: true,
@@ -3909,8 +3960,9 @@ def unlock_selected():
     heroMedia: "../img/TooHot/트레일러1_low.mp4",
     heroPoster: "../img/TooHot/hero.png",
     overviewImage: "../img/TooHot/Boss1.png",
-    overview: "A Unity game-jam boss-action project built around readable attack patterns, escalating encounters, and responsive visual feedback.",
+    overview: "A Unity boss-action game that won the Technical Award at the 2026 Daegu-Gyeongbuk Game Jam, built around readable attack patterns, escalating encounters, and responsive visual feedback.",
     features: [
+      "Award: Technical Award at the 2026 Daegu-Gyeongbuk Game Jam",
       "Replaced frame-by-frame character animation with separated body-part rigs driven by skeletal animation — the jam's 10-day timeline had no room for hand-drawn frames",
       "Built the character's fire effect as a shader instead of hand-drawn flame animation, so no frame of it was ever drawn by hand",
       "A custom shadow shader integrated and art-directed for a cohesive, grounded combat presentation",
@@ -3921,7 +3973,7 @@ def unlock_selected():
     ],
     experience: {
       role: "Technical Art · Creative / Technical Direction · Producer",
-      period: "2026 · Game Jam",
+      period: "2026 · Daegu-Gyeongbuk Game Jam · Technical Award",
       description: "Owned the project's technical and production direction while directly creating and integrating art, VFX, UI, shaders, and animation. I defined system behavior and architecture requirements, translated them into a prioritized 130+ task backlog, assigned and reviewed implementation, tested results, and coordinated main-branch integration. Teammates authored the gameplay code; the specifications, priorities, review decisions, and visual implementation described here were mine."
     },
     tools: "C# · Unity · HLSL",
@@ -3935,9 +3987,26 @@ def unlock_selected():
           htmlContent: `<section><h2>Implemented by Me</h2><p>Created and integrated game art, composed the combat presentation, and added a custom shadow shader, pattern-specific VFX, UI styling, animation, and impact feedback. I tuned color, scale, timing, and hierarchy so players could read danger quickly while attacks still felt forceful.</p><div class="engineering-case-grid"><article class="engineering-case"><span class="case-label">Artist Problem</span><h3>No time for frame-by-frame animation</h3><p>The character needed full animation, including fire, but the jam's 10-day timeline left no time to hand-draw it frame by frame.</p></article><article class="engineering-case"><span class="case-label">Technical Solution</span><h3>Skeletal rig + a shader for the fire</h3><p>I switched the character to separated body parts driven by skeletal animation instead of drawn frames, and built the fire effect itself as a shader rather than flame artwork.</p></article><article class="engineering-case"><span class="case-label">Result</span><h3>A handful of frames instead of a full animation set</h3><p>The rig and the shader carried most of the motion and all of the fire, so the artist only had to hand-draw a handful of frames instead of a full frame-by-frame set — inside a 10-day jam.</p></article></div><div class="engineering-summary" aria-label="Art coverage"><article><span class="engineering-icon" aria-hidden="true">🌑</span><strong>Shader</strong><small>Custom shadow treatment</small></article><article><span class="engineering-icon" aria-hidden="true">✨</span><strong>VFX</strong><small>Telegraphs · projectiles · beams</small></article><article><span class="engineering-icon" aria-hidden="true">🧩</span><strong>UI</strong><small>Gradients · rounding · URP blur</small></article><article><span class="engineering-icon" aria-hidden="true">🎬</span><strong>Animation</strong><small>Boss + portrait feedback</small></article></div><figure style="margin:1rem 0"><img src="../img/TooHot/CardUI.png" alt="Too Hot card UI styled with the custom UI shader" style="max-width:100%;border-radius:.8rem" /></figure><figure style="margin:1rem 0"><video src="../img/TooHot/effect.mp4" controls muted loop playsinline preload="metadata" style="max-width:100%;border-radius:.8rem"></video><figcaption style="margin-top:.5rem;font-size:.72rem;opacity:.75">A handful of the VFX I built, composited together on one screen — not the full set, just a sample.</figcaption></figure><p style="font-size:.78rem;opacity:.8">The map artwork at the top of this page is also mine, hand-drawn for the project.</p><h3>Custom shadow shader</h3><p>I built and integrated the shadow treatment as part of the real-time visual pipeline, then tuned it against the characters, arena, and effects. It gives the 2D artwork a consistent sense of contact and depth inside Unity instead of relying on individually painted shadow assets.</p><h3>Visual systems in the build</h3><p>The shadow shader works alongside telegraphs, hit zones, projectile and beam effects, player feedback, portraits, boss animation, and shader-driven UI presentation. My focus was connecting those elements into a coherent player experience rather than treating them as isolated assets.</p><h3>Authorship note</h3><p>This was collaborative game-jam work. The shadow shader, art, composition, VFX, UI, animation, and integration described here are my direct contributions; gameplay systems written by teammates are credited as team output.</p></section>`
         },
         {
-          title: "Producing",
-          category: "Producing",
-          htmlContent: `<section><h2>I Defined the Systems and Drove Their Delivery</h2><p>I owned the connection between design intent, technical structure, and production. I decided what the systems needed to do, documented implementation-ready requirements, set priorities and ownership, reviewed the resulting work, requested revisions, tested it in context, and coordinated integration. This was more than scheduling: the backlog encoded the product and technical decisions that guided the programmers' work.</p><div class="direction-case-grid"><article><span class="case-label">Architecture Direction</span><h3>Data-driven stage flow</h3><p>Directed the replacement of scene-specific dialogue loading with a centralized <code>GameplayManager</code> and per-stage <code>StageData</code> ScriptableObjects coordinating boss, dialogue, progression, and ending conditions.</p></article><article><span class="case-label">Reliability Direction</span><h3>Progression safeguards</h3><p>Identified final-stage out-of-range failure cases and defined validation and recovery requirements for corrupted or unexpected save values.</p></article><article><span class="case-label">Workflow Design</span><h3>Faster playtesting</h3><p>Specified editor-facing chapter selection and clean-state reset controls so stages and relic state could be tested directly without replaying from the title screen.</p></article><article><span class="case-label">Creative Prioritization</span><h3>Spent the remaining time on impact</h3><p>Rejected redundant damage numbers because the boss HP bar already communicated the result, then redirected the remaining effort to camera response for stronger hit feedback.</p></article></div><h3>From direction to delivery</h3><p>I maintained a cross-discipline backlog of more than 130 tasks spanning gameplay systems, content, art, UI, VFX, audio, and presentation.</p><div class="production-evidence"><div><strong>P0 · Must ship</strong><span>Dialogue, save/continue, boss phases, and critical boss patterns</span></div><div><strong>P1 · Should ship</strong><span>Stage warnings, transition presentation, and full-health HP-bar visibility</span></div><div><strong>P3 · Defer if needed</strong><span>Camera polish and optional interaction refinements after the playable core</span></div></div><ul><li>Assigned system ownership and let programmers dynamically claim remaining P0 work.</li><li>Tracked every item through implementation, review, rework, testing, and completion.</li><li>Ran a separate bug workflow with severity, reproduction steps, branch, reporter, and assignee.</li><li>Reviewed completed systems before main-branch integration, then scheduled the visual pass around finished boss patterns.</li></ul><p class="case-study-note"><strong>Authorship boundary:</strong> teammates wrote the gameplay code. I authored the system requirements and production plan, made the architecture and priority calls documented here, reviewed and tested the implementations, and directly created the visual work identified in the Art tab.</p></section>`
+          title: "Direction + Production",
+          category: "Direction · Production",
+          htmlContent: `<section><pre class="renderer-code" aria-label="Class structure I specified"><code>EnemyBase
+├─ BossController        // cooldowns and phases
+├─ ChaserEnemy
+└─ ShooterEnemy
+
+AttackPatternBase
+├─ CeilingAimPattern
+├─ DoubleSpiralPattern
+├─ SummonPattern
+├─ OutsideBombardPattern
+└─ BouncingFireballPattern
+
+ProjectileBase           // abstract movement
+├─ StraightProjectile
+├─ SpiralProjectile
+└─ BouncingProjectile
+
+StageData (ScriptableObject)  // boss + dialogue per stage</code></pre>${renderMediaSlots([{ src: "../img/TooHot/code_review.png", label: "Code review", caption: "One of my code reviews on the team Discord (original in Korean, the team's language; summarized in English below)", alt: "Code review message, in Korean, directing the GameplayManager and StageData stage flow and the flag reset fix", need: "Screenshot of the long code-review message (GameplayManager / StageData / save clamp), with teammates' names and avatars blurred" }], "en")}<h2>I Directed the Architecture Through Code Review</h2><p>Teammates wrote the gameplay code; I read every merge, found the structural and reliability problems, and wrote the direction for how to fix them. The class structure above is the one I specified, and it is what the shipped build uses. This is the technical backbone of a jam game that won the <strong>Technical Award</strong>.</p><div class="engineering-case-grid"><article class="engineering-case"><span class="case-label">Data-driven stages</span><h3>Replace a per-scene loader with one stage flow</h3><p>A loader pushed the next dialogue chapter on every scene load. I had it promoted into a scene-placed manager that reads the save, loads each stage's boss and dialogue from a <code>StageData</code> ScriptableObject, and checks the max chapter. The shipped build keeps a stage list with per-stage Inspector overrides.</p></article><article class="engineering-case"><span class="case-label">Bounds</span><h3>Stage 6 of 5</h3><p><code>CurrentStage++</code> after the last chapter would point past the data and crash as soon as stages were actually spawned from it. I asked for an explicit branch: past the last chapter, call the ending. Save loading had nothing stopping an unexpected value like <code>currentStage: 999</code>, so I asked for an upper bound and clamping back into range.</p></article><article class="engineering-case"><span class="case-label">Root cause</span><h3>Relic selection popping up at game start</h3><p>Instead of patching the popup, I traced it to state flags that were never reset, specified a reset on game start and chapter change, and predicted it would fix the popup as a side effect.</p></article><article class="engineering-case"><span class="case-label">Extensibility</span><h3>Base classes so new attacks are cheap</h3><p>Enemies, attack patterns and projectiles split into base classes, with projectile movement as an abstract method, so each new bullet type or boss pattern is one small subclass. Thrown ice got its own HP through the same structure.</p></article><article class="engineering-case"><span class="case-label">Scene-first, no hardcoding</span><h3>Things designers can see and change</h3><p>An audio manager created at runtime from code became a scene-placed manager with BGM registered by ID, callable from dialogue data. A hardcoded intro-scene string became an Inspector toggle, plus a debug toggle to skip the intro while testing.</p></article><article class="engineering-case"><span class="case-label">Team workflow</span><h3>Safe branches and real tools</h3><p>Asked for per-feature commits after risky branch use, opened a dedicated rework branch for the requested fixes, and installed and set up the FMOD project so a teammate could move dash and BGM sounds onto it.</p></article></div><h3>From direction to delivery</h3><p>I maintained a cross-discipline backlog of more than 130 tasks spanning gameplay systems, content, art, UI, VFX, audio, and presentation, and split ownership (dialogue system vs. boss patterns) while letting remaining P0 work be claimed flexibly.</p><div class="production-evidence"><div><strong>P0 · Must ship</strong><span>Dialogue, save/continue, boss phases, and critical boss patterns</span></div><div><strong>P1 · Should ship</strong><span>Stage warnings, transition presentation, and full-health HP-bar visibility</span></div><div><strong>P3 · Defer if needed</strong><span>Camera polish and optional interaction refinements after the playable core</span></div></div><ul><li>Specified small behaviors precisely: a 9-slice speech bubble that grows with each boss's per-stage lines, ice spawning with random X-flip only (no rotation), enemy HP bars hidden at full health.</li><li>Tracked every item through implementation, review, rework, testing, and completion, with a separate bug workflow.</li><li>Dropped redundant damage numbers and spent the time on hit camera response instead.</li></ul><p class="case-study-note"><strong>Authorship boundary:</strong> teammates wrote the gameplay code. I set the architecture and the fixes through code review, reviewed and merged the work, set up the tooling, and directly built the visual work in the Art tab.</p></section>`
         }
       ]
     },
@@ -3949,8 +4018,9 @@ def unlock_selected():
     localized: {
       ko: {
         subtitle: "게임잼 기간 안에 구현한 커스텀 그림자 셰이더와 실시간 VFX, 테크니컬 디렉팅",
-        overview: "짧은 게임잼 기간 동안 보스 공격의 가독성과 손맛을 집중적으로 다듬은 Unity 액션 게임입니다. 플레이어가 위험 범위와 공격 방향을 즉시 알아보고, 피격과 반격의 결과도 확실하게 느낄 수 있도록 화면을 구성했습니다.",
+        overview: "2026 대구경북 게임잼(대경잼)에서 기술상을 받은 작품입니다. 짧은 게임잼 기간 동안 보스 공격의 가독성과 손맛을 집중적으로 다듬은 Unity 액션 게임입니다. 플레이어가 위험 범위와 공격 방향을 즉시 알아보고, 피격과 반격의 결과도 확실하게 느낄 수 있도록 화면을 구성했습니다.",
         features: [
+          "수상: 2026 대구경북 게임잼(대경잼) 기술상",
           "10일짜리 잼 일정상 프레임 단위 손그림 애니메이션을 그릴 시간이 없어, 캐릭터를 부위별로 분리해 스켈레탈 애니메이션으로 전환",
           "캐릭터에 들어가는 불 이펙트를 손그림 애니메이션이 아니라 셰이더로 제작해, 불 프레임을 따로 그릴 필요가 없게 함",
           "캐릭터와 전투 공간에 깊이와 접지감을 더하는 커스텀 그림자 셰이더 제작·적용",
@@ -3961,7 +4031,7 @@ def unlock_selected():
         ],
         experience: {
           role: "테크니컬 아트 · 크리에이티브/테크니컬 디렉팅 · 프로듀서",
-          period: "2026 · 게임잼",
+          period: "2026 · 대구경북 게임잼(대경잼) · 기술상 수상",
           description: "프로젝트의 기술 방향과 제작 전반을 책임지는 동시에 아트와 VFX, UI, 셰이더, 애니메이션을 직접 제작·적용했습니다. 시스템의 동작과 구조를 정하고 이를 130개 이상의 우선순위 작업으로 구체화한 뒤, 담당 배정부터 구현 리뷰와 테스트, 메인 브랜치 통합까지 이끌었습니다. 게임플레이 코드는 팀원이 작성했으며, 요구사항과 우선순위, 리뷰 판단, 비주얼 구현은 제가 맡았습니다."
         },
         contributions: {
@@ -3972,9 +4042,26 @@ def unlock_selected():
               htmlContent: `<section><h2>제가 직접 구현한 작업</h2><p>게임 아트를 제작·적용하고 전투 화면을 구성했으며, 커스텀 그림자 셰이더와 패턴별 VFX, UI 스타일, 애니메이션, 타격 피드백을 추가했습니다. 플레이어가 위험을 빠르게 읽으면서도 공격은 강하게 느끼도록 색과 크기, 타이밍, 화면의 위계를 반복해서 조절했습니다.</p><div class="engineering-case-grid"><article class="engineering-case"><span class="case-label">아티스트의 문제</span><h3>프레임 단위 애니메이션을 그릴 시간이 없었음</h3><p>캐릭터에 불 이펙트까지 들어가는 애니메이션이 필요했지만, 10일짜리 잼 일정상 프레임을 하나하나 손으로 그릴 시간이 없었습니다.</p></article><article class="engineering-case"><span class="case-label">기술적 해결</span><h3>스켈레탈 리그 + 불은 셰이더로</h3><p>캐릭터를 부위별로 분리해 스켈레탈 애니메이션으로 움직이게 바꾸고, 불 이펙트 자체도 그림이 아니라 셰이더로 제작했습니다.</p></article><article class="engineering-case"><span class="case-label">결과</span><h3>전체 프레임 대신 몇 장만 직접 그림</h3><p>리그와 셰이더가 움직임과 불 이펙트를 대부분 대신해서, 아티스트는 전체 프레임을 다 그리는 대신 몇 장만 직접 그리면 됐습니다 — 10일 안에.</p></article></div><div class="engineering-summary" aria-label="아트 제작 범위"><article><span class="engineering-icon" aria-hidden="true">🌑</span><strong>셰이더</strong><small>커스텀 그림자 표현</small></article><article><span class="engineering-icon" aria-hidden="true">✨</span><strong>VFX</strong><small>전조 · 투사체 · 빔</small></article><article><span class="engineering-icon" aria-hidden="true">🧩</span><strong>UI</strong><small>그라디언트 · 라운딩 · URP 블러</small></article><article><span class="engineering-icon" aria-hidden="true">🎬</span><strong>애니메이션</strong><small>보스 · 포트레이트 피드백</small></article></div><figure style="margin:1rem 0"><img src="../img/TooHot/CardUI.png" alt="커스텀 UI 셰이더를 적용한 Too Hot 카드 UI" style="max-width:100%;border-radius:.8rem" /></figure><figure style="margin:1rem 0"><video src="../img/TooHot/effect.mp4" controls muted loop playsinline preload="metadata" style="max-width:100%;border-radius:.8rem"></video><figcaption style="margin-top:.5rem;font-size:.72rem;opacity:.75">제가 만든 이펙트 중 일부를 한 화면에 모아본 영상입니다 — 전부는 아니고 몇 개만 골랐습니다.</figcaption></figure><p style="font-size:.78rem;opacity:.8">페이지 맨 위의 맵 아트워크도 제가 직접 그렸습니다.</p><h3>커스텀 그림자 셰이더</h3><p>캐릭터와 전투 공간이 따로 떠 보이지 않도록 실시간 그림자 표현을 제작해 Unity에 적용했습니다. 에셋마다 그림자를 별도로 그려 넣는 대신, 캐릭터와 배경, 이펙트를 함께 보며 그림자 표현을 조절해 2D 화면에 일관된 접지감과 깊이를 만들었습니다.</p><h3>플레이 화면에 연결된 요소</h3><p>그림자 셰이더를 공격 전조와 피격 범위, 투사체·빔 이펙트, 플레이어 피드백, 포트레이트, 보스 애니메이션, 셰이더 기반 UI와 하나의 경험으로 연결했습니다. 개별 에셋보다 실제 플레이에서 함께 작동하는 화면을 만드는 데 집중했습니다.</p><h3>기여 범위</h3><p>이 프로젝트는 팀으로 만든 게임잼 작품입니다. 여기서 소개하는 그림자 셰이더와 아트, 화면 구성, VFX, UI, 애니메이션, 통합은 제가 직접 맡았으며, 팀원이 작성한 게임플레이 시스템은 팀 결과물로 구분합니다.</p></section>`
             },
             {
-              title: "프로듀싱",
-              category: "Producing",
-              htmlContent: `<section><h2>시스템을 정의하고 완성까지 이끌었습니다</h2><p>기획 의도와 기술 구조, 실제 제작을 잇는 역할을 맡았습니다. 시스템이 어떻게 동작해야 하는지 결정하고 개발자가 바로 구현할 수 있는 요구사항으로 정리한 뒤, 우선순위와 담당자를 정하고 구현 결과를 리뷰했습니다. 수정 요청과 테스트, 통합까지 이어졌기 때문에 단순한 일정 관리가 아니라 개발 방향 자체를 작업 보드에 구체화한 일이었습니다.</p><div class="direction-case-grid"><article><span class="case-label">구조 디렉팅</span><h3>데이터 중심 스테이지 흐름</h3><p>씬마다 대화를 불러오던 구조를 <code>GameplayManager</code>와 스테이지별 <code>StageData</code> ScriptableObject 중심으로 바꾸도록 방향을 정했습니다. 보스와 대화, 진행 데이터, 마지막 챕터 이후 엔딩 조건을 한 흐름에서 관리하도록 요구사항을 제시했습니다.</p></article><article><span class="case-label">안정성 디렉팅</span><h3>진행 데이터 방어</h3><p>마지막 챕터 이후 인덱스가 범위를 벗어나는 문제를 먼저 발견하고, 손상되거나 예상 밖인 세이브 값을 검사·보정하는 조건을 정의했습니다.</p></article><article><span class="case-label">워크플로 설계</span><h3>빠른 스테이지 테스트</h3><p>타이틀부터 반복 플레이하지 않아도 되도록 챕터 선택과 유물 데이터까지 포함한 클린 상태 초기화를 에디터 디버그 기능으로 지정했습니다.</p></article><article><span class="case-label">크리에이티브 우선순위</span><h3>남은 시간은 타격감에 집중</h3><p>보스 HP바와 정보가 겹치는 대미지 숫자는 제외하고, 제한된 시간을 공격 적중 순간의 카메라 반응에 사용하도록 방향을 전환했습니다.</p></article></div><h3>방향 결정에서 완성까지</h3><p>게임플레이 시스템과 콘텐츠, 아트, UI, VFX, 사운드, 연출에 걸친 130개 이상의 작업을 하나의 우선순위 보드로 운영했습니다.</p><div class="production-evidence"><div><strong>P0 · 반드시 완성</strong><span>다이얼로그, 세이브·이어하기, 보스 페이즈와 핵심 패턴</span></div><div><strong>P1 · 중요</strong><span>스테이지 경고, 전환 연출과 풀피 몬스터 HP 표시 규칙</span></div><div><strong>P3 · 여유가 있을 때</strong><span>카메라 폴리시와 선택 조작 등 코어 이후의 개선</span></div></div><ul><li>시스템별 담당을 정하고 남은 P0 작업은 프로그래머가 유동적으로 가져가도록 운영했습니다.</li><li>모든 작업을 구현, 리뷰, 재작업, 테스트, 완료 단계로 나눠 추적했습니다.</li><li>심각도와 재현 방법, 브랜치, 작성자, 수정자를 기록하는 별도 버그 흐름을 운영했습니다.</li><li>완성된 시스템을 메인 브랜치에 합치기 전에 검토하고, 보스 패턴 구현 순서에 맞춰 후속 비주얼 작업을 배치했습니다.</li></ul><p class="case-study-note"><strong>기여 범위:</strong> 게임플레이 코드는 팀원이 작성했습니다. 저는 시스템 요구사항과 제작 계획을 작성하고, 여기 소개한 구조와 우선순위를 결정했으며, 구현 리뷰와 테스트를 맡았습니다. 아트 탭의 비주얼 작업은 제가 직접 구현했습니다.</p></section>`
+              title: "디렉팅 + 프로덕션",
+              category: "Direction · Production",
+              htmlContent: `<section><pre class="renderer-code" aria-label="제가 정한 클래스 구조"><code>EnemyBase
+├─ BossController        // 쿨타임·페이즈 관리
+├─ ChaserEnemy
+└─ ShooterEnemy
+
+AttackPatternBase
+├─ CeilingAimPattern
+├─ DoubleSpiralPattern
+├─ SummonPattern
+├─ OutsideBombardPattern
+└─ BouncingFireballPattern
+
+ProjectileBase           // 이동은 추상 메서드
+├─ StraightProjectile
+├─ SpiralProjectile
+└─ BouncingProjectile
+
+StageData (ScriptableObject)  // 스테이지별 보스 + 대사</code></pre>${renderMediaSlots([{ src: "../img/TooHot/code_review.png", label: "코드 리뷰", caption: "팀 디스코드에 남긴 코드 리뷰 중 하나", alt: "스테이지 흐름과 세이브 데이터 수정을 지시한 코드 리뷰 메시지", need: "GameplayManager·StageData·세이브 상한 내용이 담긴 긴 코드 리뷰 메시지 캡처. 팀원 이름과 프로필은 가리기" }], "ko")}<h2>코드 리뷰로 구조를 잡았습니다</h2><p>게임플레이 코드는 팀원들이 작성했고, 저는 모든 머지를 읽으며 구조와 안정성 문제를 찾아 어떻게 고칠지 방향을 적었습니다. 위의 클래스 구조가 제가 정한 구조이고, 출시 빌드도 이 구조를 씁니다. <strong>기술상</strong>을 받은 게임의 기술적인 뼈대입니다.</p><div class="engineering-case-grid"><article class="engineering-case"><span class="case-label">데이터 중심 스테이지</span><h3>씬마다 불러오던 로더를 하나의 흐름으로</h3><p>씬이 로드될 때마다 다음 대사 챕터를 넣어 주던 로더를, 씬에 배치된 매니저로 승격시키도록 했습니다. 세이브를 읽고 스테이지별 보스와 대사를 <code>StageData</code>(ScriptableObject)에서 불러오며 최대 챕터도 확인합니다. 출시 빌드는 스테이지 목록과 스테이지별 Inspector 덮어쓰기 값을 갖고 있습니다.</p></article><article class="engineering-case"><span class="case-label">범위 방어</span><h3>5챕터 게임의 6챕터</h3><p>마지막 챕터 뒤에서 <code>CurrentStage++</code>를 하면 데이터 범위를 넘어가, 실제로 스테이지를 스폰하는 순간 게임이 터집니다. '마지막 챕터를 넘으면 엔딩을 부른다'는 분기를 요청했습니다. 세이브 로딩도 <code>currentStage: 999</code> 같은 예상 밖 값을 막을 수단이 없어서, 상한을 두고 범위 안으로 되돌리는 코드를 요청했습니다.</p></article><article class="engineering-case"><span class="case-label">원인 추적</span><h3>게임 시작하자마자 뜨는 유물 선택창</h3><p>창을 막는 대신 원인을 초기화되지 않는 상태 플래그로 짚고, 게임 시작·챕터 이동 때 플래그를 초기화하도록 했습니다. 그러면 이 버그도 자연히 고쳐질 거라고 예상했습니다.</p></article><article class="engineering-case"><span class="case-label">확장성</span><h3>새 공격을 싸게 만드는 베이스 클래스</h3><p>적·공격 패턴·투사체를 베이스 클래스로 나누고 투사체 이동을 추상 메서드로 두게 해서, 새 총알이나 보스 패턴은 작은 자식 클래스 하나로 끝나게 했습니다. 던지는 얼음에 HP를 붙이는 것도 같은 구조로 처리했습니다.</p></article><article class="engineering-case"><span class="case-label">씬 우선, 하드코딩 금지</span><h3>기획이 직접 보고 바꿀 수 있게</h3><p>코드로 런타임에 생성되던 오디오 매니저를 씬에 배치하고 BGM을 ID로 등록해 대사 데이터가 부를 수 있게 했습니다. 하드코딩된 인트로 씬 문자열은 Inspector 체크값으로 바꾸고, 테스트용 인트로 스킵 디버그 값도 추가했습니다.</p></article><article class="engineering-case"><span class="case-label">팀 작업 방식</span><h3>안전한 브랜치와 제대로 된 툴</h3><p>위험한 브랜치 사용을 보고 기능별 커밋을 요청하고, 수정 요청 전용 브랜치를 따로 파 두었습니다. FMOD 프로젝트를 설치·세팅해서 팀원이 대시와 BGM 사운드를 옮길 수 있게 했습니다.</p></article></div><h3>방향 결정에서 완성까지</h3><p>게임플레이 시스템, 콘텐츠, 아트, UI, VFX, 사운드, 연출에 걸친 130개 이상의 작업을 하나의 우선순위 보드로 운영했고, 담당을 나누면서도(대사 시스템 / 보스 패턴) 남은 P0 작업은 유동적으로 가져가게 했습니다.</p><div class="production-evidence"><div><strong>P0 · 반드시 완성</strong><span>다이얼로그, 세이브·이어하기, 보스 페이즈와 핵심 패턴</span></div><div><strong>P1 · 중요</strong><span>스테이지 경고, 전환 연출과 풀피 몬스터 HP 표시 규칙</span></div><div><strong>P3 · 여유가 있을 때</strong><span>카메라 폴리시와 선택 조작 등 코어 이후의 개선</span></div></div><ul><li>작은 동작도 정확히 지정했습니다: 보스·스테이지별 대사 길이에 맞춰 늘어나는 9-slice 말풍선, 회전 없이 X 반전만 랜덤으로 생성되는 얼음, 풀피일 때 숨기는 몬스터 HP 바.</li><li>모든 작업을 구현, 리뷰, 재작업, 테스트, 완료 단계로 추적하고 버그는 별도 흐름으로 관리했습니다.</li><li>HP바와 겹치는 대미지 숫자는 빼고, 그 시간을 공격 적중 순간의 카메라 반응에 썼습니다.</li></ul><p class="case-study-note"><strong>기여 범위:</strong> 게임플레이 코드는 팀원들이 작성했습니다. 저는 코드 리뷰로 구조와 수정 방향을 정하고, 리뷰·머지와 툴 세팅을 맡았으며, 아트 탭의 비주얼 작업은 직접 구현했습니다.</p></section>`
             }
           ]
         },
@@ -4434,9 +4521,312 @@ function renderEngineeringCaseStudy({ metrics = [], architecture = [], architect
   }
 })();
 
+// ChampionVFX case study — (IN PRODUCTION / UNFINISHED), deadline 2027-01-04. Personal Unity 6
+// URP project: an original LoL-style champion with HLSL code shaders, skill VFX, and the
+// editor tools built to make them. Single source of truth for this page's Contributions, stacked
+// (no tabs), in reading order: overview → kit → shaders → measurement → tools → workflow → status.
+// Authorship is stated on the page: all art is the owner's; code was written with AI assistance
+// under the owner's direction, and the owner keeps interview-ready notes on every concept.
+// Media slots: renderMediaSlots() draws each expected file (img/ChampionVFX/...); a slot whose file
+// does not exist removes itself when the image/video fails to load, so unfinished shots never show.
+(() => {
+  const p = projectsData["13_ChampionVFX"];
+  if (!p) return;
+  // Focus tabs ("Shaders" / "Tools", the site's normal contribution tab bar): only reorder the
+  // stacked sections, never hide any. The ALL
+  // PROJECTS cards in SHADERS and TOOLS (each with its own banner) link here with ?focus=shaders /
+  // ?focus=tools; the page header keeps the shader art either way. The overview is drawn above
+  // Contributions (see intro below); role fit and status stay last, so a tab
+  // change shows up immediately under the tabs.
+  const CV_ORDER = {
+    shaders: ["cv-kit", "cv-shaders", "cv-perf", "cv-toolcases", "cv-tools", "cv-workflow", "cv-fit", "cv-status"],
+    tools: ["cv-toolcases", "cv-tools", "cv-perf", "cv-workflow", "cv-shaders", "cv-kit", "cv-fit", "cv-status"]
+  };
+  const focus = new URLSearchParams(window.location.search).get("focus") === "tools" ? "tools" : "shaders";
+  const ordered = sections => CV_ORDER[focus].map(id => sections.find(sec => sec.htmlContent.includes(`id="${id}"`))).filter(Boolean);
+  const focusTabs = ko => [
+    { id: "shaders", label: ko ? "셰이더" : "Shaders", active: focus === "shaders" },
+    { id: "tools", label: ko ? "툴" : "Tools", active: focus === "tools" }
+  ];
+  // [file, label, caption, need]: `need` describes what to capture; it shows only while the file is missing.
+  const slotsRaw = (list, lang) => renderMediaSlots(list.map(([file, label, caption, need]) => ({ src: `../img/ChampionVFX/${file}`, label, caption, alt: caption, need })), lang);
+  // Visual-first: section-level image blocks are marked and card() lifts them to just under the
+  // section heading, ahead of the text and tables. Tool blocks use slotsRaw (images already lead).
+  const slots = (list, lang) => `<!--vis-->${slotsRaw(list, lang)}<!--/vis-->`;
+  const table = (head, rows) => `<div class="decision-table-wrap"><table class="decision-table"><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(([first, ...rest]) => `<tr><th scope="row">${first}</th>${rest.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const summary = (label, items) => `<div class="engineering-summary" aria-label="${label}">${items.map(([icon, value, text]) => `<article><span class="engineering-icon" aria-hidden="true">${icon}</span><strong>${value}</strong><small>${text}</small></article>`).join("")}</div>`;
+  const chips = items => `<nav class="jam-chips">${items.map(([id, label]) => `<a href="#${id}">${label}</a>`).join("")}</nav>`;
+  const cases = items => `<div class="engineering-case-grid">${items.map(([label, title, body]) => `<article class="engineering-case"><span class="case-label">${label}</span><h3>${title}</h3><p>${body}</p></article>`).join("")}</div>`;
+  const rules = items => `<div class="jam-rules">${items.map(([k, h, t]) => `<article><span>${k}</span><h3>${h}</h3><p>${t}</p></article>`).join("")}</div>`;
+  const card = (id, kicker, title, body) => {
+    const visuals = body.match(/<!--vis-->[\s\S]*?<!--\/vis-->/g) || [];
+    const rest = body.replace(/<!--vis-->[\s\S]*?<!--\/vis-->/g, "");
+    return { title, category: kicker, htmlContent: `<section class="jam-case" id="${id}"><span class="jam-kicker">${kicker}</span><h2>${title}</h2>${visuals.join("")}${rest}</section>` };
+  };
+  const note = (label, text) => `<p class="case-study-note"><strong>${label}</strong> ${text}</p>`;
+  const deep = (title, body) => `<details class="technical-deep-dive"><summary><span>DEEP DIVE</span><strong>${title}</strong></summary><div class="technical-deep-dive-body">${body}</div></details>`;
+  const list = items => `<ul>${items.map(i => `<li>${i}</li>`).join("")}</ul>`;
+  // One block per tool: number + big tool name + one-line "what it is", a screenshot slot, then
+  // why / what it does / how — so a reader learns what each tool is before how it works.
+  const tools = (items, ko) => items.map(([num, name, oneLine, shots, why, what, how]) => `<article class="cv-tool"><header class="cv-tool__head"><span class="cv-tool__num">${ko ? "툴" : "TOOL"} ${num}</span><h3 class="cv-tool__name">${name}</h3><p class="cv-tool__one">${oneLine}</p></header>${slotsRaw(shots.map(([file, caption, need]) => [file, name, caption, need]), ko ? "ko" : "en")}<div class="cv-tool__grid"><section><h4>${ko ? "왜 만들었나" : "Why"}</h4><p>${why}</p></section><section><h4>${ko ? "무엇을 하나" : "What it does"}</h4>${list(what)}</section><section><h4>${ko ? "어떻게" : "How"}</h4>${list(how)}</section></div></article>`).join("");
+  const shaderNames = ["ShadowBody", "ShadowFlameAura", "Afterimage", "ShadowGate", "CottonFog", "CottonFog3D", "CottonFogTriplanar", "InkTrail1", "InkTrail2", "InkBlot", "InkBurstDisc", "InkEnso", "InkSplat", "InkSplashRadial", "SdfFlame", "FlameParticle", "FlameTrail", "FlameTube", "FlameDebrisRing", "GroundCrack", "CrackLight", "PrismFloor", "AuroraTube", "BrushRing", "BurstRing", "CoronaLoop", "RimMultiply", "GroundGlow", "GroundIndicator", "AuraRing", "SphereBurst", "FogBurst", "FogDome", "HitStar", "SparkleStar", "LightRays", "LiquidDrop", "LiquidStroke", "WindTrail", "WindRibbon", "WindSplit", "EdgeTrail", "ThinLine", "GlowOverlay", "FadeCloth", "HeadBurn", "SoftCore", "SimpleVFX", "FlatColor"];
+
+  const build = ko => [
+    card("cv-overview", ko ? "개인 프로젝트, Unity 6 URP, 2027년 1월 완성" : "Personal project, Unity 6 URP, finishing January 2027",
+      ko ? "롤 스타일 오리지널 챔피언의 셰이더, 스킬 이펙트, 에디터 툴" : "Shaders, skill VFX and editor tools for an original League-style champion",
+      `<p>${ko ? "League of Legends 화풍으로 <strong>오리지널 챔피언</strong>을 만들고 있습니다. 캐릭터 셰이더와 스킬 이펙트 전부, 그리고 작업하다 필요해진 에디터 툴까지요. 게임에서 가져온 에셋은 없습니다. 롤과 같은 탑뷰 카메라(56°, 34m, FOV 38)로 실제로 움직이고 스킬을 쓰는 미드 라인 위에서 작업해서, 이펙트를 플레이어가 보는 화면 그대로 판단합니다. 이펙트마다 세 가지를 봅니다. <strong>싸움 중에 읽히는지, 비용이 얼마인지, 아티스트가 코드 없이 조절할 수 있는지.</strong>" : "I'm making an <strong>original champion</strong> in the League of Legends art style: the character shaders, every skill effect, and the editor tools I needed along the way. Nothing is taken from the game. It all runs on a small playable mid lane with League's top-down camera (56°, 34 m, FOV 38), so I judge each effect the way a player would see it. For every effect I check three things: <strong>can you read it in a fight, what does it cost, and can an artist tune it without touching code.</strong>"}</p>${list(ko ? [
+        "<strong>챔피언 셰디:</strong> 컨셉, 모델, 텍스처, 스킬 이펙트 전부 직접. 롤과 같은 카메라의 미드 라인에서 실제로 플레이됩니다.",
+        "<strong>디자인:</strong> 재료는 먹. 흰색과 크기는 상대가 꼭 알아야 하는 정보에만 썼습니다.",
+        "<strong>툴과 숫자:</strong> 제 작업에서 막힌 지점마다 만든 에디터 툴 15개. 스킬 전체가 스트레스 부하에서 GPU +3.85ms (60fps 한 프레임 16.7ms)."
+      ] : [
+        "<strong>The champion, Shedi:</strong> concept, model, textures and every skill effect are mine, playable on a mid lane with League's camera.",
+        "<strong>Design:</strong> ink as the material; white and size spent only on what the opponent has to notice.",
+        "<strong>Tools and numbers:</strong> 15 editor tools, each from a spot where my own work kept getting stuck. The whole kit costs +3.85 ms GPU under a stress load, out of a 16.7 ms frame."
+      ])}${summary(ko ? "프로젝트 규모" : "Project scale", ko ? [
+        ["◆", "49", "코드로 쓴 HLSL 셰이더"],
+        ["⚙", "15", "작업이 불편해서 만든 TA 툴"],
+        ["◎", "P + QWER", "스킬 전부 실제 게임플레이에 연결"],
+        ["▦", "+3.85ms", "스킬 전체 GPU 비용 (빌드, 스트레스 부하). 60fps 한 프레임은 16.7ms"]
+      ] : [
+        ["◆", "49", "HLSL shaders, written as code"],
+        ["⚙", "15", "Tools I built when something kept slowing me down"],
+        ["◎", "P + QWER", "Every skill wired into real gameplay"],
+        ["▦", "+3.85 ms", "GPU cost of the whole kit in a build, under a stress load. A 60 fps frame is 16.7 ms"]
+      ])}${chips(ko ? [["cv-kit", "스킬"], ["cv-shaders", "이펙트 제작"], ["cv-perf", "성능"], ["cv-toolcases", "에디터 툴"], ["cv-tools", "그 외 툴"], ["cv-workflow", "작업 방식"], ["cv-fit", "연습한 것"], ["cv-status", "기여 범위"]] : [["cv-kit", "Skills"], ["cv-shaders", "Effects"], ["cv-perf", "Performance"], ["cv-toolcases", "Editor tools"], ["cv-tools", "More tools"], ["cv-workflow", "Workflow"], ["cv-fit", "What I practiced"], ["cv-status", "Authorship"]])}${slots([["gameplay.mp4", ko ? "전체 시연" : "Full run", ko ? "미드 라인에서 P·QWER 전체 시연" : "Full P + QWER run on the mid lane", ko ? "게임 카메라(탑뷰) 그대로, HUD 포함. 평타로 영혼 쌓기 → Q → W(망토 비행·귀환) → E → R(적 그림자에서 출현) 순서로 30~45초. 1920×1080, 60fps" : "Game camera (top-down) with HUD. Basic attacks building souls → Q → W (cloak flight and recall) → E → R (emerge from an enemy) in 30–45 s. 1920×1080, 60 fps"]], ko ? "ko" : "en")}`),
+
+    card("cv-fit", ko ? "연습한 것" : "What I practiced", ko ? "이 프로젝트로 연습하려던 일" : "What this project is for",
+      `<p>${ko ? "라이브 게임의 테크니컬 아티스트가 매일 하는 일을 직접 해 보고 싶었습니다. 아트와 디자인이 보고 싶어 하는 걸 셰이더와 머티리얼로 옮기고, 그걸 예산 안에 맞추고, 아티스트가 덜 고생하게 만드는 일입니다. 그래서 롤과 같은 화풍, 카메라, 조작 안에서 작업했습니다." : "I wanted to practice what a technical artist on a live game does every day: take what art and design want to see, turn it into shaders and materials, keep it inside a budget, and make the artists' work easier. So I worked inside League's art style, camera and controls."}</p>${table(ko ? ["렌더링 TA의 일", "이 프로젝트에서"] : ["The job", "Where it happens here"], ko ? [
+        ["원하는 시각적 동작을 구체적인 결과물로", "모든 이펙트를 레퍼런스와 원하는 느낌에서 출발해 방법 2~3개를 비교하고 고릅니다(<a href=\"#cv-shaders\">셰이더</a>). 예: '먹 원이 확 퍼졌다가 찢겨 사라지게' → 극좌표로 읽은 노이즈 조각 + 중심부터 올라가는 침식, '문 안쪽에 공간이 있는 것 같게' → 인테리어 매핑."],
+        ["캐릭터·VFX·환경·UI용 셰이더와 머티리얼", "캐릭터 바디와 오라 셸, 스킬 VFX, 바닥(균열·그림자 문·프리즘 바닥), 스킬 범위 인디케이터까지 49개."],
+        ["게임의 기술 요구에 맞게 최적화", "고정 조건 벤치마크로 측정하고 병목 한 곳만 고침(픽셀당 텍스처 16 → 1번). 노이즈 텍스처 256² BC4 = 32KB 예산을 임포트 규칙으로 자동 적용(<a href=\"#cv-perf\">측정</a>)."],
+        ["아트 워크플로 개선과 지원", "아티스트가 코드를 몰라도, 모델링 방식을 바꾸지 않아도 되도록 만든 툴 15개(<a href=\"#cv-tools\">TA 툴</a>)."],
+        ["실시간 셰이딩 (HLSL)", "핵심 이펙트 전부 HLSL 코드, URP 렌더러 기능(Render Objects 레이어), 스텐실, 깊이 처리."],
+        ["콘텐츠 제작 툴", "Blender로 캐릭터 모델링, Substance Designer로 먹 튐·불꽃 그래프를 만들고 Python으로 시드 변형을 일괄 렌더."],
+        ["3D 수학", "광선-원통 교차(2차 방정식), 뷰 공간에서 미터 단위로 깊이 당긴 뒤 재투영, 원근 깊이의 비선형성 계산, 극좌표 플로우맵."],
+        ["셰이더 성능과 프로파일링 툴", "FrameTimingManager·ProfilerRecorder 기반 벤치마크, Unity Profiler로 EditorLoop와 PlayerLoop 분리, Early-Z를 살리는 깊이 처리."],
+        ["플레이어 관점", "탑뷰에서 무엇이 언제 맞는지 바로 읽히게, 대상이 없으면 R 슬롯을 미리 어둡게, 생존기 E는 피해 지연을 0.08초로 짧게."]
+      ] : [
+        ["Turn desired visual behavior into specific output", "Every effect starts from a reference and a feeling, then 2–3 approaches are compared before choosing (<a href=\"#cv-shaders\">Shaders</a>). 'An ink disc that bursts then tears apart' → polar-coordinate noise shards + an erosion threshold that rises center-first; 'feels like there's space inside the gate' → interior mapping."],
+        ["Shaders and materials for characters, VFX, environments, UI", "49 of them: the character body and aura shell, skill VFX, ground work (crack, shadow gate, prism floor) and skill-range indicators."],
+        ["Optimize content to the game's technical requirements", "Measured with a fixed-condition benchmark, then fixed only the one bottleneck (16 → 1 texture reads per pixel). A 256² BC4 = 32 KB noise budget enforced by import rules (<a href=\"#cv-perf\">Measurement</a>)."],
+        ["Improve and support art workflows", "15 tools so artists never need code or a different modeling habit (<a href=\"#cv-tools\">TA tools</a>)."],
+        ["Real-time shading (HLSL)", "HLSL code for every core effect, URP renderer features (Render Objects layers), stencil and depth handling."],
+        ["Content creation tools", "Character modeled in Blender; ink-splash and flame graphs in Substance Designer, with seed variations batch-rendered from Python."],
+        ["3D math", "Ray–cylinder intersection (a quadratic), pulling depth in view-space meters and reprojecting, perspective depth non-linearity, polar flow maps."],
+        ["Shader performance and profiling tools", "A benchmark on FrameTimingManager and ProfilerRecorder, Unity Profiler to separate EditorLoop from PlayerLoop, depth handling that keeps Early-Z."],
+        ["Player empathy", "What hits, where and when reads instantly from top-down; R's slot dims before you press it with no target; E, a survival tool, lands its damage only 0.08 s after cast."]
+      ])}`),
+
+    card("cv-kit", ko ? "스킬" : "Skills", ko ? "챔피언과 스킬 구성" : "The champion and the kit",
+      `<figure class="cv-concept"><img src="../img/ChampionVFX/concept_art.png" alt="${ko ? "셰디 컨셉 아트" : "Shedi concept art"}" loading="lazy"><figcaption>${ko ? "컨셉 아트 (직접 그림)" : "Concept art (my drawing)"}</figcaption></figure><p>${ko ? "셰디는 영혼 세계의 힘으로 모습을 자유롭게 바꾸던 바스타야입니다. 두 세계의 경계가 불안정한 곳에서 사고를 겪은 뒤로 원래 모습으로 돌아오지 못하고, 이제는 흰 망토 같은 외피로 흩어지는 몸을 감추고 다닙니다. 먹 텍스처는 제가 그렸고, 셰이더는 그 먹이 퍼지고 닳아 없어지게 만듭니다. 스킬마다 계속 확인한 건 하나였습니다. <strong>평소 게임 카메라에서 어디를 언제 맞는지 바로 보이는가.</strong> 그래서 피해는 먹이 터지는 순간에 들어가고, 그보다 먼저 들어가지 않습니다." : "Shedi is a vastaya who used the spirit realm to change shape at will, until an accident at a place where the two realms blur left them unable to return to their true form. Now a white, cloak-like shell hides a body that keeps coming apart. I painted the ink textures myself, and the shaders make that ink spread and wear away. For every skill I kept asking one thing: <strong>from the normal game camera, can you tell where it hits and when?</strong> So the damage lands when the ink bursts, not before."}</p>${table(ko ? ["키", "스킬", "VFX 언어", "가독성 설계"] : ["Key", "Skill", "VFX language", "Readability decision"], ko ? [
+        ["P", "영혼 갈취", "평타·Q로 적을 맞힐 때마다 영혼이 쌓임", "R의 효과량이 영혼 수에 비례 → 쌓이는 상태가 보이도록 몸 연출 예정"],
+        ["Q", "그림자 발구르기", "지면을 따라 뻗는 균열(GroundCrack) + 가까운·먼 타격 지점에서 솟는 먹 튐", "경로 위 적은 관통 피해, 타격 지점 두 곳은 실제 피해 반경 크기로 먹이 가장 크게 튐"],
+        ["W", "허물 벗기", "망토가 날아가고 영체가 잔상을 남기며 달림, 재사용 시 망토가 날아와 다시 입혀짐", "잔상은 스텐실로 한 겹만 그려 실루엣이 뭉개지지 않게, 팔끝 트레일이 항상 위에 보이게"],
+        ["E", "혼백 방출", "가득 찬 먹 원이 확 퍼졌다가 방사형으로 찢겨 흩어짐 + 넉백", "생존기라 피해 지연 0.08초로 짧게, 이펙트 크기를 피해 반경에 정확히 맞춤"],
+        ["R", "그림자 다이브", "자기 그림자로 잠입 → 아군/적 그림자에서 솟아오름, 바닥의 원형 그림자 문(인테리어 매핑 우물)", "선택 가능한 범위를 프리즘 바닥으로 표시, 대상 없으면 슬롯을 어둡게 해 시전 불가를 미리 알림"]
+      ] : [
+        ["P", "Soul Siphon", "Basic attacks and Q hits on enemies store souls", "R scales with souls, so the stored state will show on the body"],
+        ["Q", "Shadow Stomp", "A crack (GroundCrack) racing along the ground, with ink splashing up at the near and far hit points", "Pierces along the path; at the two hit points the ink splash is sized to the real damage radius"],
+        ["W", "Shed Skin", "The cloak flies off and the spirit body runs leaving afterimages; recast flies the cloak back on", "Afterimages draw one stencil layer so the silhouette never smears; hand trails always stay on top"],
+        ["E", "Spirit Release", "A solid ink disc bursts outward, then tears into radial shreds, with knockback", "A survival tool, so damage lands only 0.08 s after cast; the VFX size matches the damage radius exactly"],
+        ["R", "Shadow Dive", "Sink into your own shadow, then rise from an ally's or enemy's; a round shadow gate on the ground with an interior-mapped well", "A prism floor marks the pickable range; with no valid target the slot dims so the player knows before pressing"]
+      ])}${slots([
+        ["q.gif", "Q", ko ? "균열과 타격 지점의 먹 튐" : "The crack and the ink splashes at the hit points", ko ? "게임 카메라로 더미 2~3개를 일렬로 두고 Q. 균열이 뻗고 끝에서 불꽃이 솟는 3~4초 루프" : "Game camera, 2–3 dummies in a line, cast Q. A 3–4 s loop of the crack racing out and the flame at the end"],
+        ["w.gif", "W", ko ? "망토 비행, 영체 잔상, 귀환" : "Cloak flight, spirit afterimages, recall", ko ? "W 시전 → 영체로 달리며 잔상 → W 재사용으로 망토가 날아와 입혀지는 데까지 한 번에. 5~6초" : "Cast W → run as the spirit leaving afterimages → recast so the cloak flies back on, in one take. 5–6 s"],
+        ["e.gif", "E", ko ? "먹 원 폭발과 넉백" : "Ink disc burst and knockback", ko ? "더미 여러 개에 둘러싸인 상태에서 E. 먹 원이 퍼졌다 찢기고 더미가 밀려나는 2초 루프" : "Surrounded by dummies, cast E. A 2 s loop of the disc bursting, tearing, and dummies pushed back"],
+        ["r.gif", "R", ko ? "그림자 문 잠입과 출현" : "Shadow gate dive and emerge", ko ? "R → 프리즘 바닥으로 범위 표시 → 적 더미 클릭 → 옆 그림자 문에서 솟아오름. 4~5초" : "R → prism floor shows the range → click an enemy dummy → rise from the shadow gate beside it. 4–5 s"],
+        ["kit_readability.png", ko ? "가독성" : "Readability", ko ? "기본 줌에서 스킬 여러 개가 겹친 장면" : "Several skills overlapping at default zoom", ko ? "게임 기본 카메라 거리 그대로(줌 당기지 말 것), 더미·아군 사이에서 Q·E를 연달아 써서 겹친 순간 스크린샷. 탑뷰에서도 무엇이 어디를 맞는지 읽힌다는 증거" : "Default game zoom (don't zoom in): Q and E back to back among dummies and an ally, captured when they overlap. Proof that hits read from top-down"]
+      ], ko ? "ko" : "en")}<h3>${ko ? "모델링: 원딜에 맞는 실루엣" : "Modeling: a silhouette that fits a marksman"}</h3><p>${ko ? "처음에는 망토를 크게 모델링했는데, 부피가 커지니 충돌 범위도 같이 커져서 기획상 원딜인 챔피언으로는 쓸 수 없었습니다(이 프로젝트는 콜라이더를 모델 크기에 맞춰 잡습니다). 그래서 망토를 몸 쪽으로 최대한 모아 실루엣을 얇게 만들었습니다. 이 결정이 W와도 맞물렸습니다. W로 망토를 벗으면 방어력과 마법 저항력이 떨어지는 대신 공격속도와 이동속도가 크게 오르는데, 망토를 벗은 몸은 안쪽의 더 얇은 실루엣이라 맞히기 어려워지면서 약해진 내구도를 어느 정도 메워 줍니다." : "I first modeled a big cloak, but the bulk grew the collision area with it, and that doesn't work for a champion designed as a marksman (in this project the collider is fitted to the model). So I pulled the cloak in toward the body to keep the silhouette thin. That choice ended up tying into W: shedding the cloak lowers armor and magic resist but greatly raises attack speed and movement speed, and the body underneath is an even thinner silhouette, harder to hit, which partly makes up for the lost durability."}</p>${slotsRaw([
+        ["character_showcase.png", ko ? "캐릭터 셰이더" : "Character shaders", ko ? "바디 + 타오르는 오라 셸" : "Body + burning aura shell", ko ? "캐릭터 쇼케이스 씬에서 상반신 클로즈업. 어두운 바디, 보라 림, 실루엣 밖으로 갈라지는 오라가 잘 보이는 각도. 망토 착용/영체 2컷이면 더 좋음" : "Upper-body close-up in the showcase scene: dark body, violet rim, aura flames splitting past the silhouette. A cloaked and a spirit shot if possible"]
+      ], ko ? "ko" : "en")}`),
+
+    card("cv-shaders", ko ? "셰이더와 Substance" : "Shaders and Substance", ko ? "이펙트를 만든 방법" : "How the effects are made",
+      `<h3>${ko ? "디자인에서 신경 쓴 것" : "What I paid attention to in the design"}</h3><p>${ko ? "셰디는 동양풍 지역인 아이오니아 출신이라는 설정이라, 이펙트의 재료를 먹으로 정했습니다. 원래 모습으로 돌아가지 못해 몸이 계속 흩어지는 불안정한 챔피언이라, 불꽃도 먹이 번지며 일그러지는 모습으로 만들고 싶었고 여기에 가장 많은 시간을 썼습니다. 그런데 밝은 이펙트가 많은 롤 화면에서 먹의 검정은 잘 눈에 띄지 않고, 검정만으로는 범위나 타이밍이 묻히기 쉽습니다. 그래서 스킬마다 <strong>상대가 꼭 알아야 하는 정보</strong>를 먼저 정하고, 흰색과 크기는 그 부분에만 몰아줬습니다. 중요한 스킬일수록 더 크고 잘 보이게 했습니다." : "Shedi comes from Ionia, the region of League with an East Asian feel, so I chose ink as the material for every effect. They can no longer return to their true form and their body keeps coming apart, so I wanted their flames to be unstable too: ink that bleeds and warps. Most of my time went into those flames. But on a League screen full of bright effects, black ink doesn't stand out, and black alone easily hides ranges and timing. So for each skill I first decided <strong>what the opponent has to notice</strong>, and spent the white and the size only there. The more a skill matters, the bigger and clearer it reads."}</p>${list(ko ? [
+        "<strong>Q</strong>: 균열이 지나가는 길과 피해가 큰 두 타격 지점이 구분되도록, 타격 지점의 먹 튐을 실제 피해 반경 크기에 맞췄습니다.",
+        "<strong>W</strong>: 망토가 날아와 다시 입혀지는 순간은 놓치기 쉽지만, 돌아오는 길에 있는 적은 피해를 입기 때문에 상대가 꼭 알아차려야 합니다. 그래서 망토 전체를 밝은 흰색으로 만들었습니다.",
+        "<strong>E</strong>: 먹이 튀는 느낌을 보여 주고 싶었는데, 검정만 쓰니 잘 안 보이고 범위도 애매했습니다. 그래서 먹 튐은 바닥에 깔고, 실제 피해 범위는 흰색 링으로 분명하게 그렸습니다.",
+        "<strong>R</strong>: 범위는 잘 보여야 하지만, 장판 자체에 피해가 있는 게 아니라 어디까지 갈 수 있는지를 알려 주는 표시입니다. 그래서 시선을 뺏지 않을 만큼 밝기와 움직임을 낮췄습니다. 오로라의 R이 범위를 보여 주는 방식을 참고했습니다."
+      ] : [
+        "<strong>Q</strong>: so the crack's path and the two high-damage hit points read differently, the ink splash at each hit point is sized to the real damage radius.",
+        "<strong>W</strong>: the cloak flying back is easy to miss, but it damages enemies in its path, so the opponent has to notice it. So the whole cloak is bright white.",
+        "<strong>E</strong>: I wanted to show ink splashing, but black alone was hard to read and the range was vague. The splash now lies on the ground, and the real damage range is a clear white ring.",
+        "<strong>R</strong>: the range has to be clear, but the floor itself deals no damage; it only shows how far you can go. So I kept its brightness and motion low enough not to steal attention. I looked at how Aurora's R shows its range."
+      ])}<h3>${ko ? "Substance Designer: E 스킬의 먹 튐" : "Substance Designer: the ink splash for E"}</h3>${slotsRaw([
+        ["substance_graph.png", "Substance Designer", ko ? "먹 튐 그래프 (InkSplash.sbs)" : "Ink-splash graph (InkSplash.sbs)", ko ? "Substance Designer에서 InkSplash 그래프 전체 캡처. 가운데 웅덩이(Shape·Warp·Clouds), 방울(Splatter Circular), Blur HQ + Histogram Scan 노드가 보이게, 오른쪽 2D 뷰에 결과" : "The whole InkSplash graph in Substance Designer: the pool (Shape, Warp, Clouds), droplets (Splatter Circular), Blur HQ + Histogram Scan, with the 2D view showing the result"],
+        ["substance_variations.png", "Python", ko ? "Python으로 일괄 렌더한 변형 6장" : "Six variations batch-rendered from Python", ko ? "bake_variations.py로 뽑은 T_InkSplash_01~06을 3×2 격자로" : "T_InkSplash_01–06 from bake_variations.py in a 3×2 grid"]
+      ], ko ? "ko" : "en")}${list(ko ? [
+        "<strong>그래프:</strong> 가운데 웅덩이와 흩뿌린 방울을 Blur HQ로 흐린 뒤 Histogram Scan으로 다시 잘라, 가까운 방울끼리 먹처럼 <strong>녹아 붙게</strong> 만들었습니다(흐림 = 끌어당기는 거리, 기준값 = 붙는 정도).",
+        "<strong>변형 일괄 렌더:</strong> Designer의 명령줄 도구(<code>sbscooker</code>·<code>sbsrender</code>)를 부르는 Python 스크립트로, 장마다 랜덤 시드와 방울 개수를 바꿔 1024px 마스크 6장을 한 번에 뽑았습니다. 쓴 값은 JSON에 남겨 같은 묶음을 다시 뽑을 수 있습니다.",
+        "<strong>게임에:</strong> 6장을 아틀라스로 묶어 E 스킬 바닥의 먹 튐에 사용했습니다. 마스크 폴더에 넣는 순간 임포트 규칙(sRGB 끔·BC4)이 자동으로 적용됩니다."
+      ] : [
+        "<strong>Graph:</strong> a central pool and scattered droplets, blurred with Blur HQ and re-cut with Histogram Scan so nearby droplets <strong>melt together</strong> like ink (blur = pull distance, threshold = how much they merge).",
+        "<strong>Batch variations:</strong> a Python script drives Designer's command-line tools (<code>sbscooker</code>, <code>sbsrender</code>), randomizing the seed and droplet count per image to render six 1024 px masks at once, with the values logged to JSON so the same set can be re-rendered.",
+        "<strong>In game:</strong> the six masks, packed into an atlas, drive the ink splash on the ground for E. Dropping them in the masks folder applies the import rules (sRGB off, BC4) automatically."
+      ])}<h3>${ko ? "셰이더 문제 해결" : "Solving shader problems"}</h3><p>${ko ? "셰이더 버그는 매번 같은 순서로 적었습니다. <strong>무엇이 보였고, 왜 그랬고, 뭘 시도했고, 뭘 골랐고, 그 대가가 뭔지.</strong> 아래 세 개가 렌더링을 가장 많이 배운 경우입니다." : "I logged every shader bug the same way: <strong>what I saw, why it happened, what I tried, what I picked, and what it cost.</strong> These three taught me the most about rendering."}</p>${cases(ko ? [
+        ["하드 엣지 찢어짐", "정점을 밀면 면 사이에 틈이 생겼다", "이음새의 정점은 노멀이 달라 각자 다른 방향으로 밀립니다. 임포트할 때 같은 위치 노멀의 평균을 <strong>탄젠트 채널</strong>에 굽는 후처리를 만들어, 변위에는 평균 방향을, 조명에는 원래 노멀을 씁니다. 탄젠트도 스키닝되므로 SkinnedMesh에서도 동작하고, 모델러는 작업 방식을 바꿀 필요가 없습니다."],
+        ["깊이는 비선형", "줌을 당기면 타격 이펙트가 적 몸 뒤로 숨었다", "화면 깊이에 상수를 더하면 실제 거리로는 거리²에 비례해 달라집니다(34m에서 1.5m, 10m에서 0.13m). 정점 셰이더에서 뷰 공간으로 보내 <strong>미터 단위</strong>로 당긴 뒤 다시 투영하도록 바꿨고, 픽셀 셰이더 SV_Depth를 없애 Early-Z도 살렸습니다. 항상 위에 있어야 하는 타격 이펙트는 URP Render Objects 레이어(VFXOverlay)로 따로 관리합니다."],
+        ["깊이 vs 스텐실", "잔상이 손끝 트레일을 가렸다", "잔상의 깊이 프리패스가 쓴 깊이를 장면 전체가 공유해서, 뒤를 지나는 트레일이 탈락했습니다. 프리패스를 <strong>스텐실 비트 8</strong>(URP가 사용자용으로 비워 둔 하위 비트)로 바꿔 픽셀당 한 번만 칠하고 깊이는 쓰지 않게 했고, 큐를 Transparent-10으로 내려 트레일이 항상 위에 오게 했습니다. 대가(겹친 잔상이 한 겹으로 보임)도 함께 기록했습니다."]
+      ] : [
+        ["Hard-edge tearing", "Displaced vertices split open along seams", "Seam vertices carry different normals and push apart. I added an import post-process that bakes the averaged normal of co-located vertices into the <strong>tangent channel</strong>: displacement uses it, lighting keeps the real normal. Tangents are skinned, so it works on SkinnedMesh, and modelers don't have to change how they model."],
+        ["Depth is non-linear", "Zooming in hid the hit VFX behind the enemy", "Adding a constant to screen depth moves things by an amount that grows with distance² (1.5 m at 34 m, 0.13 m at 10 m). The vertex shader now pulls toward the camera <strong>in meters</strong> in view space and reprojects, and dropping SV_Depth from the pixel shader keeps Early-Z. Hit VFX that must always be on top live on a URP Render Objects layer (VFXOverlay)."],
+        ["Depth vs stencil", "Afterimages hid the hand trails", "The afterimage depth pre-pass wrote depth the whole scene shares, so trails behind it failed the depth test. I replaced it with <strong>stencil bit 8</strong> (a low bit URP leaves for users) so each pixel is painted once without writing depth, and moved the queue to Transparent-10 so trails always draw on top. The trade-off (overlapping afterimages read as one layer) is logged too."]
+      ])}${deep(ko ? "R 그림자 문: 메시 없이 구덩이를 만드는 인테리어 매핑" : "R shadow gate: a well with no extra mesh, via interior mapping", `<p>${ko ? "평평한 쿼드 안쪽 픽셀마다 '바닥 아래에 반지름 R, 깊이 D의 원통이 있다'고 가정합니다. 카메라 시선을 바닥 아래로 늘려 |o.xy + t·d.xy| = R을 t에 대한 2차 방정식으로 풀고, 원통 안에서 출발하므로 큰 근(먼 쪽 벽)을 씁니다. 만난 점의 (둘레, 깊이)로 벽 무늬를 그리고, 깊을수록 어둡게 합니다. 시선이 실제 카메라를 따르므로 카메라가 움직이면 벽이 원근에 맞게 밀려 진짜 구덩이처럼 읽힙니다. 패럴랙스 층 쌓기(층마다 노이즈, 층 사이 끊김)와 큐브맵(에셋 필요, 깊이보다 반사)을 비교해 골랐고, 비용은 수학 몇 줄 + 픽셀당 텍스처 7번입니다." : "Every pixel inside the flat quad assumes a cylinder of radius R and depth D below the ground. The view ray is extended below the floor and |o.xy + t·d.xy| = R is solved as a quadratic in t, taking the far root since the ray starts inside. The hit point's (angle, depth) drives the wall pattern, darkening with depth. Because the ray follows the real camera, the walls shift with correct perspective and read as a real pit. Chosen over parallax layers (noise per layer, visible seams) and a cubemap (needs an asset, reads as reflection not depth); cost is a few lines of math plus 7 texture reads per pixel."}</p>`)}${slotsRaw([ ["shader_gate_interior.mp4", ko ? "인테리어 매핑" : "Interior mapping", ko ? "평평한 쿼드 안의 우물" : "A well inside a flat quad", ko ? "그림자 문을 띄우고 카메라를 천천히 한 바퀴 돌리는 4초 영상. 끝에 Scene 뷰 와이어프레임으로 쿼드 한 장뿐인 것을 1초 보여 주기" : "4 s orbit around the shadow gate showing the walls shift with perspective, then 1 s of Scene-view wireframe proving it's a single quad"] ], ko ? "ko" : "en")}${deep(ko ? "CottonFog: 도메인 워프 + fBm + 릿지, 그리고 '경계에서 반드시 0'" : "CottonFog: domain warp + fBm + ridged noise, and 'zero at the mesh edge'", `<p>${ko ? "느리고 큰 노이즈로 좌표를 먼저 휘감고(도메인 워프), 겹마다 37°씩 돌린 fBm으로 덩어리를, 1 - |2n - 1| 릿지 노이즈를 한 방향으로 늘려 솜사탕 같은 가는 결을 만듭니다. 가장자리 불규칙도를 올리면 안개가 쿼드 테두리에서 잘리는 문제가 있었는데, 노이즈로 흔든 페이드에 흔들지 않은 원형 페이드를 곱해 <strong>메시 경계에서는 반드시 0</strong>이 되게 했습니다. 노이즈는 경계를 안쪽으로만 끌어들일 수 있습니다." : "Coordinates are first swirled by slow, large noise (domain warp); fBm with each octave rotated 37° gives the puffs; 1 - |2n - 1| ridged noise stretched in one direction gives the thin cotton-candy strands. Raising edge irregularity made the fog clip at the quad border, so the noise-warped fade is multiplied by an unwarped circular fade, guaranteeing <strong>zero at the mesh edge</strong>: noise can only pull the edge inward."}</p>`)}${slotsRaw([
+        ["shader_cottonfog_steps.png", "CottonFog", ko ? "Shader Variable Viewer로 본 단계: 반지름 → 노이즈 가장자리 → 가장자리 마스크 → 알파" : "Stages in the Shader Variable Viewer: radius → noisy edge → edge mask → alpha", ko ? "Shader Variable Viewer로 CottonFog를 열어 단계별 변수 썸네일이 나란히 보이는 화면 캡처" : "CottonFog in the Shader Variable Viewer, with each stage's variable thumbnails side by side"]
+      ], ko ? "ko" : "en")}<h3>${ko ? "셰이더 목록" : "Shader list"}</h3><p class="jam-shader-list">${shaderNames.map(n => `<code>${n}</code>`).join(" ")}</p><!--vis--><figure class="jam-wide"><img src="../img/ChampionVFX/banner.jpg" alt="${ko ? "셰이더 프로토타입 출력: SDF 불꽃, 먹 엔소, 균열, 반쪽 먹" : "Shader prototype outputs: SDF flame, ink ensō, ground crack, ink fan"}" loading="lazy"><figcaption>${ko ? "셰이더 프로토타입 출력 (SDF 불꽃 생성·지우개, 먹 엔소, Ruin Forge 방식의 균열, 반쪽 먹)" : "Shader prototype outputs (SDF flame spawn and erasers, ink ensō, Ruin Forge-style crack, ink fan)"}</figcaption></figure><!--/vis-->`),
+
+    card("cv-perf", ko ? "성능" : "Performance", ko ? "고치기 전에 먼저 재기" : "Measure first, then fix",
+      `<p>${ko ? "성능을 손대기 전에 믿을 수 있는 숫자부터 필요했습니다. 에디터 FPS는 카메라, 부하, VSync에 따라 매번 달라서, 눈으로 보는 전후 비교는 의미가 없었습니다. 그래서 <strong>매번 같은 조건으로 도는 벤치마크</strong>를 먼저 만들었습니다." : "Before touching performance I needed numbers I could trust. Editor FPS changes with the camera, the load and VSync, so a before/after by eye means little. So I first built <strong>a benchmark that runs the same way every time.</strong>"}</p>${rules(ko ? [
+        ["01 · 조건 고정", "부하와 시점", "16개 라인에서 불릿·피격을 일정 간격으로 계속 생성(초당 64개). 게임과 같은 카메라와 1920×1080. 반투명 비용은 화면 픽셀 수에 비례하기 때문입니다."],
+        ["02 · ms로, 나눠서", "FPS가 아니라 ms", "평균과 최악 1%. FrameTimingManager로 메인 스레드·렌더 스레드·GPU를 따로, ProfilerRecorder로 드로우콜·SetPass·GC. VSync와 프레임 제한은 측정 중에만 끔."],
+        ["03 · 드리프트 상쇄", "A-B-A 측정", "처음엔 파트 비용이 음수로 나왔습니다. 발열과 프로파일러 누적으로 시간이 갈수록 느려졌기 때문입니다. 파트 하나를 잴 때마다 앞뒤로 전체를 다시 재서 평균과 비교해 드리프트를 지웠습니다."]
+      ] : [
+        ["01 · Fix the conditions", "Load and view", "16 lanes spawning bullets and hits at a fixed interval (64 per second), the game camera, 1920×1080. Transparent cost scales with covered pixels, so the real view matters."],
+        ["02 · ms, split", "Milliseconds, not FPS", "Mean and worst 1%. FrameTimingManager splits main thread, render thread and GPU; ProfilerRecorder gives draw calls, SetPass and GC. VSync and frame caps are off only while measuring."],
+        ["03 · Cancel drift", "A-B-A runs", "Part costs first came out negative: thermals and profiler buildup slowed the run over time. Each part is now measured between two fresh full runs and compared to their average, which cancels slow drift."]
+      ])}${slots([
+        ["perf_benchmark_view.jpg", ko ? "측정 뷰" : "Benchmark view", ko ? "빌드에서 도는 벤치마크: 16라인 부하, 화면 왼쪽 위에 시나리오별 결과가 쌓임" : "The benchmark running in a build: 16-lane load, per-scenario results stacking up top left"],
+        ["perf_results.png", ko ? "결과" : "Results", ko ? "이펙트별 GPU·CPU 비용 (Empty 대비)" : "Per-effect GPU and CPU cost over Empty"],
+        ["perf_results_table.png", ko ? "결과 표" : "Results table", ko ? "시나리오별 프레임 평균·하위 1%·GPU·CPU·SetPass" : "Per-scenario frame mean, worst 1%, GPU, CPU and SetPass"]
+      ], ko ? "ko" : "en")}${ko ? `<h3>빌드 측정: 가장 무거운 건 R 바닥 하나</h3><p>에디터 숫자에는 EditorLoop가 섞이기 때문에, 같은 벤치마크를 빌드(VSync 끔)에서 다시 돌렸습니다. 스킬을 전부 켠 부하에서 GPU 비용은 +3.85ms였고, 그중 <strong>R의 프리즘 바닥 하나가 +2.82ms, 약 73%</strong>였습니다. 저는 CPU 쪽이 더 비쌀 거라고 예상했는데 아니었습니다. 파트를 하나씩 끄고 다시 재 보니 먹 원 획, 오로라 벽 2장, 프리즘 면, 붓 링 3장까지 <strong>큰 반투명 판 7장</strong>이 같은 바닥 픽셀을 겹쳐 칠하고 있었고, 빈 픽셀에서도 노이즈를 계산한 뒤 버리고 있었습니다. 다음 최적화 대상입니다.</p>` : `<h3>Build run: one R floor is most of the cost</h3><p>Editor numbers include EditorLoop, so I re-ran the same benchmark in a build with VSync off. With the whole kit under load, GPU cost was +3.85 ms, and <strong>R's prism floor alone was +2.82 ms, about 73%</strong>. I expected CPU to be the expensive side; it wasn't. Switching parts off one at a time showed <strong>seven large transparent layers</strong> (ink ensō, two aurora walls, prism surface, three brush rings) painting the same floor pixels, and noise being computed and then discarded on empty pixels. It's the next optimization target.</p>`}${slotsRaw([
+        ["perf_prismfloor_view.jpg", ko ? "병목" : "Bottleneck", ko ? "R 프리즘 바닥만 켠 측정: 큰 반투명 판들이 같은 바닥을 덮음" : "Only the R prism floor on: large transparent layers covering the same floor"],
+        ["perf_parts.png", ko ? "파트별" : "Per part", ko ? "파트 하나씩 끄고 잰 GPU 감소량 상위 10개 (A-B-A)" : "GPU time saved by switching off each part, top 10, A-B-A"]
+      ], ko ? "ko" : "en")}${table(ko ? ["빌드 · 스킬 전체 (16라인, A-B-A)", "결과"] : ["Build · whole kit (16 lanes, A-B-A)", "Result"], ko ? [
+        ["전체 비용", "프레임 +2.99ms · CPU 메인 +2.99ms · <strong>GPU +3.85ms</strong> · SetPass 9 → 261 (60fps 한 프레임 16.7ms 중)"],
+        ["1위", "R 프리즘 바닥 GPU +2.82ms (약 73%), 그중 먹 원 획 한 장이 +0.79ms. 이 판은 이제 획이 닿을 수 없는 픽셀을 계산 전에 버림 (재측정 예정)"],
+        ["2위", "Q 균열 + 먹 튐 GPU +0.59ms"],
+        ["나머지", "각각 +0.13ms 이하. ±0.05ms 안쪽은 측정 오차로 읽음"],
+        ["환경", "RTX 3050 Ti Laptop · i5-12500H · 1920×1080 · Unity 6000.4.2f1 빌드"]
+      ] : [
+        ["Total cost", "Frame +2.99 ms · CPU main +2.99 ms · <strong>GPU +3.85 ms</strong> · SetPass 9 → 261 (out of a 16.7 ms 60 fps frame)"],
+        ["#1", "R prism floor GPU +2.82 ms (~73%); its ink ensō layer alone is +0.79 ms. That layer now discards pixels the stroke can never reach, before any noise (re-measure pending)"],
+        ["#2", "Q crack + ink splash GPU +0.59 ms"],
+        ["Everything else", "≤ +0.13 ms each; anything within ±0.05 ms is read as noise"],
+        ["Setup", "RTX 3050 Ti Laptop · i5-12500H · 1920×1080 · Unity 6000.4.2f1 build"]
+      ])}<h3>${ko ? "앞서 고친 것: 피격 안개 (에디터, 평타 세트)" : "Fixed earlier: the hit fog (editor, basic-attack set)"}</h3>${table(ko ? ["평타 세트 (에디터, 스트레스 부하, A-B-A)", "결과"] : ["Basic-attack set (editor, stress load, A-B-A)", "Result"], ko ? [
+        ["전체 비용", "프레임 +1.04ms · CPU 메인 +0.88ms · <strong>GPU +0.20ms</strong> · SetPass 14 → 133"],
+        ["이펙트별", "불릿 단독 +0.76ms · 피격 단독 +0.34ms"],
+        ["GPU 병목", "피격 안개 한 장이 GPU 비용의 약 60% (0.12ms), 나머지 파트는 각각 0.02ms 이하"],
+        ["CPU가 큰 이유", "프로파일러로 한 프레임 13.6ms 중 EditorLoop 10.6ms, 게임 PlayerLoop는 2.8ms → CPU 절대값은 빌드에서 확인"]
+      ] : [
+        ["Total cost", "Frame +1.04 ms · CPU main +0.88 ms · <strong>GPU +0.20 ms</strong> · SetPass 14 → 133"],
+        ["Per effect", "Bullet alone +0.76 ms · hit alone +0.34 ms"],
+        ["GPU bottleneck", "One hit-fog quad is ~60% of GPU cost (0.12 ms); every other part is ≤ 0.02 ms"],
+        ["Why CPU looks big", "The profiler shows 13.6 ms per frame, of which EditorLoop is 10.6 ms and the game's PlayerLoop 2.8 ms, so CPU absolutes are confirmed in a build"]
+      ])}<h3>${ko ? "결정: 병목이 있는 한 곳만 고친다" : "Decision: fix only the one real bottleneck"}</h3><p>${ko ? "측정상 평타 세트에는 병목이 없어서 구조를 바꾸지 않았습니다. 피격 안개만 파고들었더니, 노이즈 텍스처는 이미 쓰고 있었지만 그 위의 fBm 4겹을 왜곡 2번·뭉게 1번·줄기 1번 부르면서 <strong>픽셀당 텍스처 16번</strong>을 읽고 있었습니다. 겹 수 줄이기, fBm만 굽기, 쿼드 모서리 자르기를 비교한 뒤, 1초도 안 사는 피격에서는 형태 변화가 보이지 않으므로 <strong>안개 모습 자체를 굽는</strong> 방법을 골랐습니다. 비싼 부분만 R(밀도)·G(가장자리 흔들림) 두 채널 BC5 텍스처로 굽고, 가장자리·머리/꼬리·색·Fade는 굽지 않아 Inspector에서 계속 조절됩니다. 16번 → 1번입니다. 날아가는 동안 흐름이 보이는 불릿 안개는 계산 그대로 둡니다." : "The basic-attack set had no bottleneck, so its structure stayed. Digging into the hit fog showed the noise texture was already in use, but four fBm octaves on top of it ran for two warps, one puff and one strand pass: <strong>16 texture reads per pixel</strong>. After comparing fewer octaves, baking only the fBm, and trimming the quad's corners, I chose to <strong>bake the fog's look itself</strong>, because a hit that lives under a second never shows its shape evolving. Only the expensive part is baked into a two-channel BC5 texture (R density, G edge wobble); edge fade, head/tail, color and Fade stay live in the Inspector. 16 reads → 1. Bullet fog, whose flow is visible in flight, stays computed."}</p>${slotsRaw([
+        ["perf_fog_before_after.png", ko ? "최적화 전/후" : "Before / after", ko ? "계산 안개 vs 구운 안개: 비슷한 모양을 훨씬 싼 비용으로" : "Computed fog vs baked fog: a similar look for far less cost", ko ? "같은 피격 순간을 Use Baked Pattern 끔/켬으로 나란히. 각 화면 구석에 Frame Debugger 또는 벤치마크 GPU ms를 띄워 두고 캡처" : "The same hit moment with Use Baked Pattern off / on, side by side, each with Frame Debugger or the benchmark GPU ms visible in a corner"],
+      ], ko ? "ko" : "en")}`),
+
+    card("cv-toolcases", ko ? "툴" : "Tools", ko ? "에디터 툴, 그리고 각각 왜 만들었는지" : "Editor tools, and why each one exists",
+      `<p>${ko ? "텍스처를 그리고 이펙트를 만드는 것도 제가 하다 보니, 작업 흐름에서 막히는 지점을 보통 제가 가장 먼저 겪습니다. 툴 하나하나가 계속 발목을 잡던 일에서 시작했습니다. 2초짜리 이펙트 하나 보려고 매번 Play를 누르고 스킬을 써야 했던 것, 같이 쓰던 머티리얼을 고쳤다가 상관없는 이펙트까지 망가뜨린 것 같은 일이요. 같은 문제가 두 번째로 생기면 작업을 멈추고 그걸 고치는 툴을 만들었습니다. 팀에서도 이렇게 일하고 싶습니다. 아티스트가 어디서 시간을 잃는지 보고, 그 지점을 고치는 것." : "I paint the textures and build the effects myself, so I'm usually the first person to run into a problem in the workflow. Each tool started as something that kept slowing me down: pressing Play and casting a skill just to see a two-second effect, or editing a shared material and breaking an effect I wasn't even working on. When the same problem came up a second time, I stopped and built a fix. That's how I'd want to work on a team too: watch where artists lose time, and fix that spot."}</p>${tools(ko ? [
+        ["01", "VFX Maker", "Play 없이 어떤 VFX든 바로 재생·정지·되감기하는 미리보기 창", [["tool_vfxmaker.png", ko ? "에디터 창" : "Editor window", ko ? "VFX Maker 창 전체: 미리보기·툴바·진행 바·오른쪽 머티리얼 패널이 다 보이게" : "The full VFX Maker window: preview, toolbar, timeline bar and material panel"], ["tool_vfxmaker_scrub.mp4", ko ? "스크럽" : "Scrub", ko ? "진행 바를 앞뒤로 긁어 이펙트가 정확히 되감기는 5초 영상, 붙일 대상(캐릭터)에 W 이펙트를 붙인 상태면 더 좋음" : "5 s of dragging the timeline back and forth; ideally with the W effect attached to the character"]],
+          "이펙트 하나 보려면 매번 Play를 누르고 스킬을 쏴야 했고, 스크립트로 움직이는 부분은 에디터에서 멈춰 있었습니다.",
+          ["프리팹을 열기만 하면 자동으로 재생", "투사체는 날아가는 걸 카메라가 따라가며 재생", "몸에 붙는 이펙트는 캐릭터와 애니메이션을 골라 그 위에서 재생", "배속·정지·타임라인 스크럽·루프 구간·스킬 범위 원"],
+          ["모든 VFX 부품이 <code>OnRestart()</code>·<code>OnStep(dt)</code>만 구현하는 공통 베이스 → 게임과 미리보기가 <strong>같은 코드</strong>로 돌아 어긋나지 않음", "스크럽은 처음부터 1/60초씩 다시 계산해서 앞뒤 어느 쪽으로 긁어도 정확", "프레임 제한, 창이 가려지면 정지 → 열어 둬도 GPU를 잡아먹지 않음"]],
+        ["02", "Material Usage Finder", "머티리얼 하나가 어디에 쓰이는지 정확한 위치까지 찾아 주는 창", [["tool_usagefinder.png", ko ? "사용처 목록" : "Usage list", ko ? "여러 프리팹에서 쓰이는 머티리얼(예: M_CottonFog)을 넣은 창. 경로·컴포넌트·칸 이름이 한눈에 보이게" : "The window with a widely used material (e.g. M_CottonFog), paths, components and slots visible"]],
+          "머티리얼을 고치면 그걸 같이 쓰던 엉뚱한 이펙트까지 바뀌었습니다. 어디에 쓰이는지 미리 알 방법이 없었습니다.",
+          ["프리팹·중첩 프리팹·씬·스크립트 칸까지 사용처를 전부 나열", "<code>Visual/Body · SkinnedMeshRenderer · Materials[0]</code>처럼 오브젝트 경로와 칸 이름까지 표시", "\"이동\"을 누르면 그 프리팹을 열고 해당 오브젝트를 선택", "머티리얼 우클릭 메뉴로 바로 실행"],
+          ["에디터가 캐시해 둔 의존성 목록으로 먼저 걸러, 관계없는 에셋은 열지도 않음", "남은 에셋만 <code>SerializedObject</code>로 칸을 하나씩 훑어서, 컴포넌트 종류를 몰라도 같은 방법으로 찾음"]],
+        ["03", "Shader Variable Viewer", "코드로 쓴 셰이더의 중간 변수들을 Shader Graph처럼 그림으로 나란히 보여 주는 창", [["tool_shaderviewer.png", ko ? "변수 그리드" : "Variable grid", ko ? "InkBurstDisc나 HitStar를 넣어 변수 썸네일이 가득 찬 그리드 + 오른쪽 최종 결과" : "InkBurstDisc or HitStar loaded: a full grid of variable thumbnails plus the final output on the right"], ["tool_shaderviewer_live.mp4", ko ? "슬라이더" : "Sliders", ko ? "슬라이더를 움직이면 모든 썸네일이 같이 바뀌는 5초 영상" : "5 s of moving a slider while every thumbnail updates"]],
+          "HLSL 셰이더는 중간값을 볼 수 없어서, 변수 하나를 보려면 return을 고치고 컴파일을 기다렸다가 다시 되돌려야 했습니다.",
+          ["머티리얼을 넣으면 변수가 바뀌는 줄마다 결과를 작은 그림으로 표시", "슬라이더를 움직이면 모든 그림이 같이 바뀜", "그림을 클릭하면 그 줄로 이동", "셰이더 시간을 멈추고 한 프레임씩 넘기고 되감기"],
+          ["frag 함수를 문장 단위(<code>;</code>)로 읽어 변수를 자동으로 찾음, 원본 셰이더는 건드리지 않음", "변수마다 출력 분기를 끼운 복사본을 <strong>한 번만</strong> 컴파일하고 번호만 바꿔 여러 번 그림", "그리기 직전에 <code>_Time</code>을 창의 시계로 덮어써서 게임에는 영향 없음"]],
+        ["04", "Noise · Material · Fog Pattern Baker", "셰이더로 만든 모양을 텍스처로 굽는 베이커 3종", [["tool_noisebaker.png", "Noise Baker", ko ? "Noise Baker 창: 미리보기 + 분포 그래프 + 2×2 이어 보기" : "Noise Baker window: preview, distribution graph, 2×2 tiling"], ["tool_materialbaker.png", "Material Baker", ko ? "버스트링 머티리얼 → 이음매 없는 띠로 구운 결과를 나란히" : "A burst-ring material next to its baked seamless strip"], ["tool_fogbaker.png", "Fog Pattern Baker", ko ? "구운 텍스처(R·G 채널)와 그걸 쓰는 피격 안개를 나란히" : "The baked texture (R and G channels) beside the hit fog using it"]],
+          "외부에서 만든 노이즈는 이음새가 생기거나 값이 한쪽에 몰려 쓸 수 없었고, 셰이더로 만든 모양을 다른 이펙트에 쓰려면 다시 그려야 했고, 피격 안개 하나가 GPU 비용의 60%를 먹었습니다.",
+          ["<strong>Noise Baker</strong>: 셰이더와 똑같은 노이즈를 이음새 없이 굽고 분포 그래프로 확인", "<strong>Material Baker</strong>: 머티리얼의 지금 값 그대로 정사각 또는 이음매 없는 띠로 굽기", "<strong>Fog Pattern Baker</strong>: 비싼 부분만 구워 머티리얼을 구운 모드로 전환 (픽셀당 텍스처 16번 → 1번)"],
+          ["같은 셰이더 코드로 화면 전체에 한 번 그려서 굽기 때문에 게임에서 보던 모양과 똑같음", "저장하면 임포트 규칙(sRGB 끔, BC4/BC5 압축)이 자동으로 적용"]]
+      ] : [
+        ["01", "VFX Maker", "A preview window that plays, pauses and rewinds any VFX without pressing Play", [["tool_vfxmaker.png", ko ? "에디터 창" : "Editor window", ko ? "VFX Maker 창 전체: 미리보기·툴바·진행 바·오른쪽 머티리얼 패널이 다 보이게" : "The full VFX Maker window: preview, toolbar, timeline bar and material panel"], ["tool_vfxmaker_scrub.mp4", ko ? "스크럽" : "Scrub", ko ? "진행 바를 앞뒤로 긁어 이펙트가 정확히 되감기는 5초 영상, 붙일 대상(캐릭터)에 W 이펙트를 붙인 상태면 더 좋음" : "5 s of dragging the timeline back and forth; ideally with the W effect attached to the character"]],
+          "Seeing one effect meant pressing Play and casting the skill every time, and script-driven parts stayed frozen in the editor.",
+          ["Open a prefab and it plays automatically", "Projectiles fly with a follow camera", "Body effects play on a chosen character and animation", "Speed, pause, timeline scrub, loop range, skill range circle"],
+          ["Every VFX part implements only <code>OnRestart()</code> and <code>OnStep(dt)</code> on one base, so game and preview run <strong>the same code</strong> and never drift", "Scrubbing re-simulates from zero in 1/60 s steps, exact in either direction", "Frame cap and pause-when-hidden, so leaving it open doesn't eat the GPU"]],
+        ["02", "Material Usage Finder", "A window that finds every place a material is used, down to the exact slot", [["tool_usagefinder.png", ko ? "사용처 목록" : "Usage list", ko ? "여러 프리팹에서 쓰이는 머티리얼(예: M_CottonFog)을 넣은 창. 경로·컴포넌트·칸 이름이 한눈에 보이게" : "The window with a widely used material (e.g. M_CottonFog), paths, components and slots visible"]],
+          "Editing a material silently changed unrelated effects that shared it, with no way to know beforehand.",
+          ["Lists every use across prefabs, nested prefabs, scenes and script fields", "Shows the object path and slot, like <code>Visual/Body · SkinnedMeshRenderer · Materials[0]</code>", "\"Go\" opens the prefab and selects that object", "Runs from the material's right-click menu"],
+          ["Filters first with the editor's cached dependency lists, so unrelated assets are never opened", "Walks only the remaining assets field by field with <code>SerializedObject</code>, so it works without knowing component types"]],
+        ["03", "Shader Variable Viewer", "A window that shows a code shader's intermediate variables side by side, like Shader Graph node previews", [["tool_shaderviewer.png", ko ? "변수 그리드" : "Variable grid", ko ? "InkBurstDisc나 HitStar를 넣어 변수 썸네일이 가득 찬 그리드 + 오른쪽 최종 결과" : "InkBurstDisc or HitStar loaded: a full grid of variable thumbnails plus the final output on the right"], ["tool_shaderviewer_live.mp4", ko ? "슬라이더" : "Sliders", ko ? "슬라이더를 움직이면 모든 썸네일이 같이 바뀌는 5초 영상" : "5 s of moving a slider while every thumbnail updates"]],
+          "HLSL hides intermediate values: seeing one meant editing return, waiting for a compile, then reverting.",
+          ["Drop in a material and every variable-changing line shows as a thumbnail", "Move a slider and every thumbnail updates", "Click a thumbnail to jump to that line", "Pause, step and rewind shader time"],
+          ["Reads the frag function statement by statement (<code>;</code>) to find variables automatically, never editing the original", "Compiles a copy with an output branch per variable <strong>once</strong>, then draws it repeatedly by index", "Overrides <code>_Time</code> with the window's clock right before drawing, so the game is untouched"]],
+        ["04", "Noise · Material · Fog Pattern Baker", "Three bakers that turn shader-made shapes into textures", [["tool_noisebaker.png", "Noise Baker", ko ? "Noise Baker 창: 미리보기 + 분포 그래프 + 2×2 이어 보기" : "Noise Baker window: preview, distribution graph, 2×2 tiling"], ["tool_materialbaker.png", "Material Baker", ko ? "버스트링 머티리얼 → 이음매 없는 띠로 구운 결과를 나란히" : "A burst-ring material next to its baked seamless strip"], ["tool_fogbaker.png", "Fog Pattern Baker", ko ? "구운 텍스처(R·G 채널)와 그걸 쓰는 피격 안개를 나란히" : "The baked texture (R and G channels) beside the hit fog using it"]],
+          "External noise had seams or bunched values, reusing a shader-made shape meant redrawing it, and one hit fog was eating 60% of GPU cost.",
+          ["<strong>Noise Baker</strong>: the shader's own noise, seamless, with a distribution graph", "<strong>Material Baker</strong>: a material's current look as a square or a seamless strip", "<strong>Fog Pattern Baker</strong>: bakes only the expensive part and switches the material to baked mode (16 texture reads per pixel → 1)"],
+          ["Bakes by drawing the same shader code over the whole target once, so it matches the in-game look exactly", "Saving applies the import rules (sRGB off, BC4/BC5) automatically"]]
+      ], ko)}`),
+
+    card("cv-tools", ko ? "그 외 툴" : "More tools", ko ? "작은 툴들" : "Smaller fixes",
+      `${list((ko ? [
+        "<strong>VFX 벤치마크</strong>: 같은 조건에서 이펙트·파트별 비용을 자동으로 재고 CSV로 저장 (<a href=\"#cv-perf\">측정</a> 참고)",
+        "<strong>Smooth Normal Baker</strong>: 모델 임포트 때 평균 노멀을 자동 저장해, 정점을 미는 셰이더가 하드 엣지에서 면을 찢지 않게",
+        "<strong>VFX 텍스처 임포트 규칙</strong>: 폴더에 넣기만 하면 sRGB·압축·밉맵·Wrap 자동 설정, 256² = 32KB 예산 유지",
+        "<strong>캐릭터 갱신 파이프라인</strong>: FBX 덮어쓰기 + 메뉴 한 번으로 머티리얼·오라 셸·콜라이더·체력바까지 재구성",
+        "<strong>사라짐 = 나타남 역재생</strong>: 모든 이펙트 부품이 자기 등장 커브를 거꾸로 재생해 사라짐이 자동으로 생김",
+        "<strong>연습 패널</strong>: 쿨타임 없음·마나 충전·풀피 토글로 같은 스킬을 계속 쏘며 확인",
+        "<strong>캐릭터 쇼케이스·불릿 룩데브 씬</strong>: 셰이딩을 가까이, 유도탄 꼬리를 0.05배속으로",
+        "<strong>Substance 변형 굽기</strong>: Python으로 시드·값을 바꿔 가며 텍스처 변형 일괄 렌더, 값 기록"
+      ] : [
+        "<strong>VFX Benchmark</strong>: measures per-effect and per-part cost under fixed conditions and saves a CSV (see <a href=\"#cv-perf\">Measurement</a>)",
+        "<strong>Smooth Normal Baker</strong>: saves averaged normals on import so displacing shaders never tear hard edges",
+        "<strong>VFX texture import rules</strong>: drop a texture in a folder and sRGB, compression, mips and wrap are set, keeping the 256² = 32 KB budget",
+        "<strong>Character update pipeline</strong>: overwrite the FBX, click once, and materials, aura shell, collider and health bar rebuild",
+        "<strong>Disappear = reverse appear</strong>: every VFX part plays its entrance curve backward, so every effect gets an exit for free",
+        "<strong>Practice panel</strong>: no cooldowns, mana refill and full health toggles for casting the same skill over and over",
+        "<strong>Character showcase and bullet look-dev scenes</strong>: shading up close, homing-bullet trails at 0.05× speed",
+        "<strong>Substance variation baker</strong>: batch-renders texture variations from Python with seeds and values logged"
+      ]))}${slots([
+        ["tool_import_rules.png", ko ? "임포트 규칙" : "Import rules", ko ? "넣기만 하면 자동 설정된 텍스처" : "A texture configured just by dropping it in", ko ? "Textures/Noise의 노이즈 하나를 선택한 Inspector: sRGB 꺼짐, BC4, Repeat, 256 크기가 보이게" : "Inspector for a noise in Textures/Noise showing sRGB off, BC4, Repeat, 256"]
+      ], ko ? "ko" : "en")}`),
+
+    card("cv-workflow", ko ? "작업 방식" : "Workflow", ko ? "다른 사람이 열어도 바로 작업할 수 있게" : "Set up so someone else could open it and work",
+      `${rules(ko ? [
+        ["01 · Unity 표준", "코드가 화면을 만들지 않는다", "씬과 프리팹에 미리 배치하고 SerializeField로 연결. UI는 uGUI + TMP + Layout Group, 수치는 ScriptableObject. 런타임 생성은 투사체와 일시적 VFX뿐."],
+        ["02 · 미리보기 계약", "모든 VFX는 같은 규칙으로", "프리팹 루트에 VfxRoot, 움직이는 부품은 VfxBehaviour 상속(OnRestart / OnStep). 게임과 메이커가 같은 함수를 써서 미리보기용 코드가 따로 없음."],
+        ["03 · 기록", "개발 로그 3,400줄", "기능·문제마다 증상 → 원인 → 해결 → 관련 파일. 별도로 면접에서 직접 설명해야 할 렌더링 개념(깊이·스텐실 등)을 원리와 질문 형태로 정리한 노트."]
+      ] : [
+        ["01 · Standard Unity", "Code doesn't build the screen", "Objects live in scenes and prefabs, wired with SerializeField. UI is uGUI + TMP + Layout Groups, numbers are ScriptableObjects. Only projectiles and transient VFX spawn at runtime."],
+        ["02 · Preview contract", "Every VFX follows one rule", "VfxRoot on every prefab root; moving parts inherit VfxBehaviour (OnRestart / OnStep). Game and Maker call the same functions, so there is no preview-only code."],
+        ["03 · Records", "A 3,400-line devlog", "Every feature and bug as symptom → cause → fix → files, plus separate study notes on the rendering concepts I need to explain in an interview (depth, stencil, and more), written as principle and practice questions."]
+      ])}<p>${ko ? "EditMode·PlayMode 테스트로 씬·프리팹 구조와 이동·스킬·피해를 확인합니다." : "EditMode and PlayMode tests cover scene and prefab structure plus movement, skills and damage."}</p>`),
+
+    card("cv-status", ko ? "기여 범위" : "Authorship", ko ? "누가 무엇을 만들었나" : "Who made what",
+      `${note(ko ? "기여 범위:" : "Authorship:", ko ? "캐릭터와 먹 텍스처, 플립북, Substance 그래프 등 아트는 전부 직접 만들었고, 게임에서 추출한 에셋은 쓰지 않습니다. 코드는 AI의 도움으로 작성했으며, 방향과 방법 선택은 제가 했고 모든 코드를 직접 설명할 수 있는 수준으로 유지하는 것을 규칙으로 두고 있습니다. 위 기록과 수치는 저장소의 개발 로그와 벤치마크 CSV에서 가져왔습니다." : "All art (the character, ink textures, flipbooks and Substance graphs) is mine, with no assets extracted from the game. Code is written with AI assistance; I choose the direction and the approach in each case, and keep a rule that I can explain every line. The records and numbers above come from the repository's devlog and benchmark CSVs.")}`)
+  ];
+  // The overview card is drawn above Contributions as "Project Overview" (replacing the default
+  // overview block), so the first thing under the tabs is the tab's own content.
+  p.hideOverview = true;
+  const intro = (sections, ko) => ({ title: ko ? "프로젝트 개요" : "Project Overview", html: sections.find(sec => sec.htmlContent.includes('id="cv-overview"')).htmlContent });
+  const en = build(false), kr = build(true);
+  p.contributions = { layout: "stacked", intro: intro(en, false), focusTabs: focusTabs(false), sections: ordered(en) };
+  p.localized.ko.contributions = { layout: "stacked", intro: intro(kr, true), focusTabs: focusTabs(true), sections: ordered(kr) };
+
+  // Tab: move the chosen side's sections up (DOM reorder, nothing hidden),
+  // and keep ?focus in the URL so a reload or a shared link opens the same order.
+  document.addEventListener("click", event => {
+    const button = event.target.closest("[data-focus-tab]");
+    if (!button) return;
+    const next = button.dataset.focusTab;
+    const stack = document.querySelector(".contributions-stacked-section .contributions-stack");
+    if (!stack || !CV_ORDER[next]) return;
+    const cards = [...stack.children];
+    CV_ORDER[next].forEach(id => {
+      const cardEl = cards.find(el => el.querySelector(`#${id}`));
+      if (cardEl) stack.appendChild(cardEl);
+    });
+    document.querySelectorAll("[data-focus-tab]").forEach(tab => {
+      const on = tab.dataset.focusTab === next;
+      tab.classList.toggle("active", on);
+      tab.querySelector(".crown-icon")?.remove();
+      if (on) tab.insertAdjacentHTML("afterbegin", '<span class="crown-icon">👑</span>');
+    });
+    const url = new URL(window.location.href);
+    url.searchParams.set("focus", next);
+    window.history.replaceState(null, "", url);
+  });
+})();
+
+// A slot whose file is missing removes itself (and an emptied grid) when the image/video fails to load.
 function renderMediaSlots(figures, lang = "en") {
   const label = lang === "ko" ? "이미지 준비 중" : "Image coming soon";
-  return `<div class="media-slot-grid">${figures.map(fig => `<figure class="media-slot"><div class="media-slot__frame"><span class="media-slot__placeholder"><strong>${label}</strong><small>${fig.src.replace("../", "")}</small></span><img src="${fig.src}" alt="${fig.alt}" loading="lazy" onerror="this.remove()"></div><figcaption><span>${fig.label}</span><strong>${fig.caption}</strong></figcaption></figure>`).join("")}</div>`;
+  return `<div class="media-slot-grid">${figures.map(fig => `<figure class="media-slot"><div class="media-slot__frame"><span class="media-slot__placeholder"><strong>${label}</strong>${fig.need ? `<em class="media-slot__need">${fig.need}</em>` : ""}<small>${fig.src.replace("../", "")}</small></span>${/\.(mp4|webm)$/i.test(fig.src) ? `<video src="${fig.src}" aria-label="${fig.alt}" autoplay muted loop playsinline preload="metadata" onerror="const g=this.closest(&quot;.media-slot-grid&quot;);this.closest(&quot;figure&quot;).remove();if(g&amp;&amp;!g.querySelector(&quot;figure&quot;))g.remove()"></video>` : `<img src="${fig.src}" alt="${fig.alt}" loading="lazy" onerror="const g=this.closest(&quot;.media-slot-grid&quot;);this.closest(&quot;figure&quot;).remove();if(g&amp;&amp;!g.querySelector(&quot;figure&quot;))g.remove()">`}</div><figcaption><span>${fig.label}</span><strong>${fig.caption}</strong></figcaption></figure>`).join("")}</div>`;
 }
 
 function renderNewManzoArtShowcase(lang = "en") {
