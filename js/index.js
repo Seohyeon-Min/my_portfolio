@@ -56,7 +56,7 @@ const portfolioTracks = {
       // (IN PRODUCTION / UNFINISHED): card still is an editor viewport frame of tool-placed planets
       // (same as its ALL PROJECTS card); the editor recording plays inside the card on hover.
       { key: 'carboom', title: 'CARBOOM', lead: 'GAMEPLAY / TECH ART — TOOLS', meta: 'UNREAL ENGINE · PYTHON · PLANET AUTO-PLACEMENT', href: 'portfolio_game/09_Carboom.html', image: 'img/Carboom/hero.jpg' },
-      { key: 'street', title: 'STREET TYPER', lead: 'VISUAL LEAD', meta: 'UI SHADERS · VFX · GAME FEEL', href: 'portfolio_game/06_StreetTyper.html', image: 'img/StreetTyper/title2.png' } // <- least-emphasized of these four: card 3, last
+      { key: 'street', title: 'STREET TYPER', lead: 'VISUAL LEAD', meta: 'UI SHADERS · VFX · GAME FEEL', href: 'portfolio_game/06_StreetTyper.html', image: 'img/StreetTyper/title2.png', video: 'img/StreetTyper/hero_loop.mp4' } // <- least-emphasized of these four: card 3, last
     ]
   },
   // SHADER ARTIST track (?track=shaderart). Like every other track it shares the graphics track's
@@ -84,8 +84,8 @@ const portfolioTracks = {
     proofProjects: [
       { key: 'poseidon', title: 'POSEIDON SKATE', lead: 'OCEAN / WAVE SHADERS', meta: 'UNITY URP · HLSL · SHADER GRAPH · VFX', href: 'portfolio_game/08_PoseidonSkate.html', image: 'img/PoseidonSkate/hero_loop.jpg', video: 'img/PoseidonSkate/hero_loop.mp4' }, // <- most-emphasized: card 0
       { key: 'primavis', title: 'PRIMAVIS', lead: 'WATERCOLOR LOOK DEV', meta: 'UNITY · MATERIALS · SHADER PERFORMANCE', href: 'portfolio_game/11_Primavis.html', image: 'img/Primavis/hero_loop.jpg', video: 'img/Primavis/hero_loop.mp4' },
-      { key: 'championvfx', title: 'PROJECT: SHEDI', lead: 'RENDERING TA', meta: 'LEAGUE-STYLE CHAMPION · 49 HLSL SHADERS · 15 TOOLS', href: 'portfolio_game/13_ChampionVFX.html?focus=shaders', image: 'img/ChampionVFX/thumb_shedi.jpg' },
-      { key: 'street', title: 'STREET TYPER', lead: 'UI SHADERS', meta: 'UI SHADERS · VFX · GAME FEEL', href: 'portfolio_game/06_StreetTyper.html', image: 'img/StreetTyper/title2.png' } // <- least-emphasized: card 3, last
+      { key: 'championvfx', title: 'PROJECT: SHEDI', lead: 'RENDERING TA', meta: 'LEAGUE-STYLE CHAMPION · 49 HLSL SHADERS · 15 TOOLS', href: 'portfolio_game/13_ChampionVFX.html?focus=shaders', image: 'img/ChampionVFX/thumb_shedi.jpg', video: 'img/ChampionVFX/hero_loop.mp4' },
+      { key: 'street', title: 'STREET TYPER', lead: 'UI SHADERS', meta: 'UI SHADERS · VFX · GAME FEEL', href: 'portfolio_game/06_StreetTyper.html', image: 'img/StreetTyper/title2.png', video: 'img/StreetTyper/hero_loop.mp4' } // <- least-emphasized: card 3, last
     ]
   },
   // SOFTWARE and PRODUCTION tracks are kept in the list but are no longer actively maintained:
